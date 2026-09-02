@@ -1,0 +1,8 @@
+{
+  "message_type": "DM1",
+  "payload": "01 00 39 30 05 83 FF FF FF FF",
+  "source": "offline-fixture:dm1-basic",
+  "captured_at": "2026-08-31T19:00:00Z",
+  "pgn": 65226,
+  "source_address": 0
+}
