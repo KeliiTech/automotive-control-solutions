@@ -1,6 +1,12 @@
 # ACS - Automotive Control Solutions
 
-Supervised ECU firmware research, calibration analysis, reverse-engineering support, and tuning intelligence.
+Private repository: `KeliiTech/automotive-control-solutions`
+
+ACS is an evidence-first, vendor-neutral automotive diagnostic and research foundation. It coordinates distinct software, interface, protocol, and vehicle adapters rather than treating one application or device as a universal scanner.
+
+Required tool and vehicle scope includes HP Tuners, FORScan/Ford tooling, Mazda tuning, J2534 interfaces, future RP1210 interfaces, generic OBD-II workflows, Freightliner Cascadia, Volvo trucks, and other explicitly inventoried scanners. Each capability remains `unknown` until supported by identified hardware/software, source evidence, tests, and the required safety authorization.
+
+The current implemented scanner behavior is predominantly offline and non-actionable. See `02_DOCS/MULTI_SCANNER_HEAVY_DUTY_ROADMAP.md` for the verified baseline and missing live-transport layers.
 
 Firmware, processor documentation, service information, and verified evidence are the sources of truth. Commercial tools such as HP Tuners, EFILive, WinOLS, Ghidra, Techstream, IDS/FDRS, and GM MDI are reference/tool layers only.
 
