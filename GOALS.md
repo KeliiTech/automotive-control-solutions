@@ -63,6 +63,8 @@ ACS will be developed as a sandbox for understanding the entire automotive commu
 
 The intended long-term deliverable is a distinct ACS scan tool that improves on fragmented and aging vendor software. Development begins with evidence capture, protocol modeling, offline simulation, and read-only diagnostics—not with vehicle programming.
 
+ACS must implement a cross-tool translation architecture: normalized diagnostic operations above reusable protocol codecs, OEM/vehicle profiles, and separate adapters for ELM/BLE, J2534, D-PDU/MVCI, RP1210, documented vendor APIs, and future native CAN hardware. If an interface has the required physical transceiver, pin routing, timing, accessible API, and authorization, ACS should be able to express the same supported read-only operation through that interface. Similar vehicle protocols alone do not override missing hardware layers, closed APIs, firmware restrictions, licensing, gateway security, or programming-safety requirements. See `02_DOCS/CROSS_TOOL_INTEROPERABILITY_ARCHITECTURE.md`.
+
 The heartbeat must observe scan-tool connection and process lifecycle without probing the tool, opening its communication interfaces, redirecting traffic, hooking processes, or affecting reads/programming. Actual diagnostic payload learning will use released OEM logs, offline fixtures, or a physically separate verified listen-only interface.
 
 The phased implementation is recorded in `06_REPORTS/ACS_SANDBOX_HEARTBEAT_GAME_PLAN_2026-08-04.md`.
