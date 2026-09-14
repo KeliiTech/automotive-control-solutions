@@ -21,6 +21,16 @@ Firmware, processor documentation, service information, and verified evidence ar
 
 ## Start Here
 
+- System architecture: `ACS_SYSTEM_ARCHITECTURE_v1.md`
+- Cross-tool interoperability: `02_DOCS/CROSS_TOOL_INTEROPERABILITY_ARCHITECTURE.md`
+- Multi-scanner and heavy-duty roadmap: `02_DOCS/MULTI_SCANNER_HEAVY_DUTY_ROADMAP.md`
+- ETAS INCA boundary: `02_DOCS/ETAS_INCA_INTEGRATION_BOUNDARY.md`
+- Published automation boundary: `03_SCRIPTS/README.md`
+- Current redacted interface inventory: `00_INVENTORY/ACS_INTERFACE_INVENTORY_2026-09-02.md`
+- GitHub publication boundary: `02_DOCS/GITHUB_REPOSITORY.md`
+
+The following reports and evidence paths are historical local references and remain excluded from GitHub:
+
 - Foundation report: `06_REPORTS/ACS_FOUNDATION_REPORT.md`
 - Phase 4 source recovery: `06_REPORTS/ACS_PHASE4_SOURCE_RECOVERY_AND_RESEARCH_REPORT.md`
 - Phase 5 firmware preservation and processor verification: `06_REPORTS/ACS_PHASE5_FIRMWARE_PRESERVATION_AND_PROCESSOR_VERIFICATION.md`

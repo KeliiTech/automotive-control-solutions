@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://justinmobilellc.local/acs/heartbeat-event.schema.json",
+  "title": "ACS Heartbeat Event",
+  "type": "object",
+  "required": ["timestamp", "category", "action"],
+  "properties": {
+    "timestamp": {"type": "string", "format": "date-time"},
+    "category": {
+      "type": "string",
+      "enum": ["session", "heartbeat", "device", "process", "j2534", "serial_port", "tcp_endpoint"]
+    },
+    "action": {"type": "string", "minLength": 1},
+    "data": {"type": "object"}
+  },
+  "additionalProperties": false
+}

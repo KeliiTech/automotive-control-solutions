@@ -13,11 +13,15 @@
 **/.hermes/
 
 # Preservation inventories and host-specific evidence
-00_INVENTORY/
+00_INVENTORY/*
+!00_INVENTORY/ACS_INTERFACE_INVENTORY_2026-09-02.md
 02_ASSETS/
 03_TOOLS_NOTES/
 06_REPORTS/
-07_SANDBOX/
+07_SANDBOX/*
+!07_SANDBOX/README.md
+!07_SANDBOX/schemas/
+!07_SANDBOX/schemas/*.json
 
 # Firmware, licensed/vendor material, and derived reverse-engineering output
 01_ASSETS/
@@ -25,11 +29,6 @@
 05_KNOWLEDGE_BASE/
 full_decompilation.c
 03_SCRIPTS/ghidra/
-03_SCRIPTS/modules/
-03_SCRIPTS/pipeline/
-03_SCRIPTS/dashboard/
-03_SCRIPTS/acs_orchestrator.ps1
-03_SCRIPTS/automation_inventory.yaml
 
 # Runtime evidence, captures, databases, logs, and backups
 **/*.log

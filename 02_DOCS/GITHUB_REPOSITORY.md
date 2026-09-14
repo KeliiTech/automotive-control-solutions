@@ -8,7 +8,7 @@
 - Dell operator: Ronald Weasley
 - GitHub publication route: authenticated Linux relay; no Linux credentials copied to the Dell
 
-## Included in the first commit
+## Included in the private repository
 
 - ACS orientation, architecture, goals, journey, and handoff documentation.
 - The incoming ACS Python application package with provenance-preserving directory name.
@@ -16,12 +16,16 @@
 - Safety and workflow documentation.
 - Synthetic J1939 DM1 fixture.
 - Dell read-only heartbeat implementation, documentation, and tests.
+- Repository-relative legacy offline orchestration, reusable analysis modules, a privacy-safe dashboard, and publication-safety tests.
+- Protocol sandbox architecture and heartbeat event schema.
+- Redacted owner-confirmed interface inventory.
+- Official-source tool-boundary research, including ETAS INCA, without vendor software or protected datasets.
 - Repository boundary, ignore rules, and proprietary notice.
 
 ## Explicitly excluded
 
 - Firmware images and dumps.
-- Ghidra projects, decompilation output, addresses, and generated reverse-engineering analysis.
+- Ghidra projects, dump-specific automation, decompilation output, addresses, and generated reverse-engineering analysis.
 - Vendor applications, installers, drivers, DLLs, executables, and licensed data.
 - Raw vehicle captures, scanner logs, heartbeat/runtime evidence, databases, reports, and backups.
 - VINs, customer/subscriber identifiers, calibration and license material.
@@ -30,12 +34,15 @@
 
 ## Safety statement
 
-Repository presence does not prove a scanner, adapter, vehicle, ECU, protocol session, read operation, or programming operation is available. Current ACS vehicle-protocol behavior in this commit is offline and non-actionable. Live or write-capable work remains separately gated.
+Repository presence does not prove a scanner, adapter, vehicle, ECU, protocol session, read operation, or programming operation is available. Published legacy automation operates on explicitly supplied offline files or host metadata; it does not authorize live vehicle access. Live or write-capable work remains separately gated.
 
 ## Validation before publication
 
-- Incoming ACS package: `102 passed` on 2026-09-02.
-- Dell heartbeat: `6 passed` on 2026-09-02.
+- Incoming ACS application suite: `102 passed` on 2026-09-13.
+- Heartbeat and publication-safety suite: `11 passed` on 2026-09-13.
+- Publishable Python modules: 7 parsed with zero syntax errors.
+- Publishable PowerShell scripts: 11 parsed with zero syntax errors.
+- Dashboard, orchestrator dry-run, and pipeline missing-input safety gate exercised successfully.
 - Exact staged index must be enumerated and scanned before commit.
 - Remote privacy, default branch, exact commit, and file exclusions must be verified after push.
 

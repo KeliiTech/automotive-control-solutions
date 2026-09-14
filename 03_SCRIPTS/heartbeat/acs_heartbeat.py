@@ -35,7 +35,7 @@ SENSITIVE_KEY_FRAGMENTS = (
 
 DIAGNOSTIC_PROCESS_PATTERN = (
     "ids|fdrs|fjds|forscan|vcm scanner|vcmscanner|vcm editor|vcmeditor|"
-    "gds2|tech2win|techline|mdi|vxdiag|managercenter|j2534|passthru|"
+    "versatune|gds2|tech2win|techline|mdi|vxdiag|managercenter|j2534|passthru|"
     "mongoose|drewtech|scanmaster|obd|canalyzer|canoe"
 )
 

@@ -64,6 +64,11 @@ class HeartbeatDiffTests(unittest.TestCase):
 
 
 class HeartbeatLiveCollectionTests(unittest.TestCase):
+    def test_snapshot_script_tracks_versatuner_process(self):
+        script = build_windows_snapshot_script()
+
+        self.assertIn("versatune", script.lower())
+
     def test_snapshot_script_does_not_open_tool_process_or_vehicle_channels(self):
         script = build_windows_snapshot_script()
 
