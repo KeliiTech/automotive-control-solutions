@@ -1,449 +1,58 @@
-# ACS Automation Inventory (Milestone 14)
-# Generated: 2026-06-14
-# Purpose: Canonical inventory of all automation scripts, interfaces, and status
-
 meta:
-  title: "ACS Automation Inventory"
-  date: "2026-06-14"
-  milestone: 14
-  total_scripts: 27
-  scripts_working: 23
-  scripts_partial: 1
-  scripts_draft: 3
-  scripts_broken: 0
-  scripts_missing: 0
+  title: "ACS Published Automation Inventory"
+  reviewed: "2026-09-13"
+  scope: "Repository-publishable source only"
+  generated_outputs_tracked: false
 
-scripts:
-  # ---- Orchestration ----
-  - name: acs_orchestrator
-    path: 03_SCRIPTS/acs_orchestrator.ps1
-    language: powershell
-    purpose: "Master orchestrator — unified entry point for all ACS automation"
-    parameters:
-      - name: Mode
-        type: string
-        mandatory: false
-        default: "dry-run"
-        description: "Execution mode: run, dry-run, status, validate, resume"
-      - name: Profile
-        type: string
-        mandatory: false
-        default: ""
-        description: "Execution profile name (firmware_analysis, graph_maintenance, evidence_intake, diagnostic_prep)"
-      - name: Stage
-        type: string
-        mandatory: false
-        default: "all"
-        description: "Specific stage to run (01..99), or 'all' for complete profile"
-      - name: FirmwarePath
-        type: string
-        mandatory: false
-        default: ""
-        description: "Path to firmware binary (required for firmware_analysis profile)"
-      - name: Verbose
-        type: switch
-        mandatory: false
-        default: false
-        description: "Enable verbose output"
-    status: WORKING
-    dependencies: []
-    last_verified: "M14"
-    lines_of_estimate: 450
+safety:
+  live_vehicle_transport: false
+  firmware_inputs_read_only: true
+  raw_identifiers_default: false
+  private_output_requires_explicit_opt_in: true
+  generated_analysis_publishable: false
 
-  # ---- Pipeline ----
-  - name: acs_ingest_firmware
-    path: 03_SCRIPTS/pipeline/acs_ingest_firmware.ps1
-    language: powershell
-    purpose: "End-to-end firmware ingestion pipeline (6 stages)"
-    parameters:
-      - name: FirmwarePath
-        type: string
-        mandatory: true
-      - name: ProjectId
-        type: string
-        mandatory: false
-      - name: ExpectedHash
-        type: string
-        mandatory: false
-      - name: AcsRoot
-        type: string
-        mandatory: false
-        default: "<repository-root>"
-    status: WORKING
-    dependencies: ["acs_firmware_verify", "acs_identifier_extract", "acs_gm_descriptor_parser", "acs_flash_block_compare", "acs_ecosystem_correlate"]
-    last_verified: "M14"
-    lines_of_estimate: 257
+entrypoints:
+  - path: "03_SCRIPTS/acs_orchestrator.ps1"
+    purpose: "Repository-relative offline orchestration with non-persistent dry-run"
+  - path: "03_SCRIPTS/dashboard/acs_project_summary.ps1"
+    purpose: "Aggregate privacy-safe project status"
+  - path: "03_SCRIPTS/heartbeat/acs_heartbeat.py"
+    purpose: "Read-only, redacted Windows host observer"
+  - path: "03_SCRIPTS/pipeline/acs_ingest_firmware.ps1"
+    purpose: "Offline read-only firmware analysis pipeline; output remains ignored"
 
-  # ---- Modules ----
-  - name: acs_firmware_verify
-    path: 03_SCRIPTS/modules/acs_firmware_verify.ps1
-    language: powershell
-    purpose: "Verify firmware dump integrity (hash check, boot structure, architecture detection)"
-    parameters:
-      - name: FilePath
-        type: string
-        mandatory: true
-      - name: ExpectedSHA256
-        type: string
-        mandatory: false
-    status: WORKING
-    dependencies: []
-    last_verified: "M14"
-    lines_of_estimate: 118
+modules:
+  - "03_SCRIPTS/modules/acs_auto_comment.py"
+  - "03_SCRIPTS/modules/acs_callflow_extractor.py"
+  - "03_SCRIPTS/modules/acs_ecosystem_correlate.ps1"
+  - "03_SCRIPTS/modules/acs_firmware_verify.ps1"
+  - "03_SCRIPTS/modules/acs_flash_block_compare.ps1"
+  - "03_SCRIPTS/modules/acs_function_discovery.py"
+  - "03_SCRIPTS/modules/acs_gm_descriptor_parser.ps1"
+  - "03_SCRIPTS/modules/acs_graph_validate.ps1"
+  - "03_SCRIPTS/modules/acs_hardware_probe.ps1"
+  - "03_SCRIPTS/modules/acs_identifier_extract.ps1"
+  - "03_SCRIPTS/modules/acs_medium_validate.py"
+  - "03_SCRIPTS/modules/acs_vle_disassembler.py"
+  - "03_SCRIPTS/modules/acs_winols_csv_ingest.ps1"
 
-  - name: acs_identifier_extract
-    path: 03_SCRIPTS/modules/acs_identifier_extract.ps1
-    language: powershell
-    purpose: "Extract printable identifiers (GM PNs, VIN, Continental markers, OS IDs)"
-    parameters:
-      - name: FilePath
-        type: string
-        mandatory: true
-      - name: MinLength
-        type: int
-        mandatory: false
-        default: 6
-    status: WORKING
-    dependencies: []
-    last_verified: "M14"
-    lines_of_estimate: 103
+ghidra_safe_source:
+  note: "Owner-authored offline validation source; Ghidra state and generated outputs remain private and ignored."
+  files:
+    - "03_SCRIPTS/ghidra/acs_seed_analysis.py"
+    - "03_SCRIPTS/ghidra/acs_siu_midr_probe.py"
+    - "03_SCRIPTS/ghidra/acs_validate_candidates.py"
+    - "03_SCRIPTS/ghidra/acs_validate_headless.py"
 
-  - name: acs_gm_descriptor_parser
-    path: 03_SCRIPTS/modules/acs_gm_descriptor_parser.ps1
-    language: powershell
-    purpose: "Parse GM/Continental 22-byte segment descriptors"
-    parameters:
-      - name: FilePath
-        type: string
-        mandatory: true
-      - name: SearchStart
-        type: int
-        mandatory: false
-        default: 0
-      - name: SearchEnd
-        type: int
-        mandatory: false
-        default: 0
-    status: WORKING
-    dependencies: []
-    last_verified: "M14"
-    lines_of_estimate: 74
+contracts:
+  - "07_SANDBOX/schemas/heartbeat-event.schema.json"
+  - "05_KNOWLEDGE_BASE/protocol_library/README.md"
+  - "05_KNOWLEDGE_BASE/research_library/legal_acs_boundaries.yaml"
 
-  - name: acs_flash_block_compare
-    path: 03_SCRIPTS/modules/acs_flash_block_compare.ps1
-    language: powershell
-    purpose: "Analyze firmware dump at configurable block boundaries"
-    parameters:
-      - name: FilePath
-        type: string
-        mandatory: true
-      - name: BlockSize
-        type: int
-        mandatory: false
-        default: 16384
-      - name: ReportErased
-        type: switch
-        mandatory: false
-    status: WORKING
-    dependencies: []
-    last_verified: "M14"
-    lines_of_estimate: 119
-
-  - name: acs_ecosystem_correlate
-    path: 03_SCRIPTS/modules/acs_ecosystem_correlate.ps1
-    language: powershell
-    purpose: "Cross-reference firmware/vehicle evidence against universal baseline indexes"
-    parameters:
-      - name: Architecture
-        type: string
-        mandatory: false
-      - name: FlashSize
-        type: int
-        mandatory: false
-      - name: Supplier
-        type: string
-        mandatory: false
-      - name: Vehicle
-        type: string
-        mandatory: false
-      - name: FuelType
-        type: string
-        mandatory: false
-      - name: BaselinePath
-        type: string
-        mandatory: false
-    status: WORKING
-    dependencies: ["universal_baseline CSVs"]
-    last_verified: "M14"
-    lines_of_estimate: 124
-
-  - name: acs_graph_validate
-    path: 03_SCRIPTS/modules/acs_graph_validate.ps1
-    language: powershell
-    purpose: "Validate knowledge graph integrity (dangling edges, ID resolution, evidence consistency)"
-    parameters:
-      - name: AcsRoot
-        type: string
-        mandatory: false
-        default: "<repository-root>"
-      - name: ReportFile
-        type: string
-        mandatory: false
-    status: WORKING
-    dependencies: []
-    last_verified: "M14"
-    lines_of_estimate: 287
-
-  - name: acs_hardware_probe
-    path: 03_SCRIPTS/modules/acs_hardware_probe.ps1
-    language: powershell
-    purpose: "Discover and inventory connected automotive hardware interfaces"
-    parameters:
-      - name: OutFile
-        type: string
-        mandatory: false
-    status: WORKING
-    dependencies: []
-    last_verified: "M14"
-    lines_of_estimate: 79
-
-  - name: acs_winols_csv_ingest
-    path: 03_SCRIPTS/modules/acs_winols_csv_ingest.ps1
-    language: powershell
-    purpose: "Ingest WinOLS map export CSV, produce structured calibration address analysis"
-    parameters:
-      - name: CsvPath
-        type: string
-        mandatory: true
-      - name: DumpSize
-        type: int
-        mandatory: false
-        default: 4194304
-    status: WORKING
-    dependencies: []
-    last_verified: "M14"
-    lines_of_estimate: 132
-
-  # ---- Python Modules ----
-  - name: acs_graph_updater
-    path: 03_SCRIPTS/modules/acs_graph_updater.py
-    language: python
-    purpose: "JSONL-to-YAML graph ingest, evidence ledger migration"
-    parameters:
-      description: "Reads entities.jsonl and evidence_ledger.jsonl, produces YAML manifests"
-    status: WORKING
-    dependencies: []
-    last_verified: "M8"
-    lines_of_estimate: 200
-
-  - name: acs_auto_comment
-    path: 03_SCRIPTS/modules/acs_auto_comment.py
-    language: python
-    purpose: "Auto-comment generation for decompiled Ghidra code"
-    status: DRAFT
-    dependencies: []
-    last_verified: "M5"
-    lines_of_estimate: 150
-
-  - name: acs_callflow_extractor
-    path: 03_SCRIPTS/modules/acs_callflow_extractor.py
-    language: python
-    purpose: "Extract call-flow graphs from Ghidra export JSON"
-    status: DRAFT
-    dependencies: []
-    last_verified: "M5"
-    lines_of_estimate: 200
-
-  - name: acs_explain_functions
-    path: 03_SCRIPTS/modules/acs_explain_functions.py
-    language: python
-    purpose: "Generate human-readable explanations for decompiled functions"
-    status: DRAFT
-    dependencies: []
-    last_verified: "M5"
-    lines_of_estimate: 180
-
-  - name: acs_function_discovery
-    path: 03_SCRIPTS/modules/acs_function_discovery.py
-    language: python
-    purpose: "Discover functions via VLE prologue pattern scanning"
-    status: WORKING
-    dependencies: []
-    last_verified: "M5"
-    lines_of_estimate: 250
-
-  - name: acs_medium_validate
-    path: 03_SCRIPTS/modules/acs_medium_validate.py
-    language: python
-    purpose: "Validate medium-scope Ghidra analysis results"
-    status: WORKING
-    dependencies: []
-    last_verified: "M5"
-    lines_of_estimate: 180
-
-  - name: acs_vle_disassembler
-    path: 03_SCRIPTS/modules/acs_vle_disassembler.py
-    language: python
-    purpose: "VLE instruction disassembler (partial implementation)"
-    status: PARTIAL
-    dependencies: []
-    last_verified: "M5"
-    lines_of_estimate: 300
-
-  # ---- Dashboard ----
-  - name: acs_project_summary
-    path: 03_SCRIPTS/dashboard/acs_project_summary.ps1
-    language: powershell
-    purpose: "Live project dashboard with graph health, evidence count, pipeline status"
-    parameters:
-      - name: AcsRoot
-        type: string
-        mandatory: false
-        default: "<repository-root>"
-    status: WORKING
-    dependencies: ["acs_graph_validate"]
-    last_verified: "M14"
-    lines_of_estimate: 340
-
-  # ---- Ghidra Scripts ----
-  - name: acs_siu_midr_probe
-    path: 03_SCRIPTS/ghidra/acs_siu_midr_probe.py
-    language: python
-    purpose: "Search for SIU_MIDR register access patterns in Ghidra analysis"
-    status: WORKING
-    dependencies: ["ghidra_headless"]
-    last_verified: "M8"
-    lines_of_estimate: 120
-
-  - name: acs_export_functions
-    path: 03_SCRIPTS/ghidra/acs_export_functions.py
-    language: python
-    purpose: "Export Ghidra function database to JSON"
-    status: WORKING
-    dependencies: ["ghidra_headless"]
-    last_verified: "M5"
-    lines_of_estimate: 100
-
-  - name: acs_export_headless
-    path: 03_SCRIPTS/ghidra/acs_export_headless.py
-    language: python
-    purpose: "Headless mode Ghidra export wrapper"
-    status: WORKING
-    dependencies: ["ghidra_headless"]
-    last_verified: "M5"
-    lines_of_estimate: 80
-
-  - name: acs_ghidra_import
-    path: 03_SCRIPTS/ghidra/acs_ghidra_import.py
-    language: python
-    purpose: "Import firmware binary into Ghidra project"
-    status: WORKING
-    dependencies: ["ghidra_headless"]
-    last_verified: "M5"
-    lines_of_estimate: 90
-
-  - name: acs_medium_scope
-    path: 03_SCRIPTS/ghidra/acs_medium_scope.py
-    language: python
-    purpose: "Medium-scope Ghidra analysis for targeted function discovery"
-    status: WORKING
-    dependencies: ["ghidra_headless"]
-    last_verified: "M5"
-    lines_of_estimate: 150
-
-  - name: acs_validate_candidates
-    path: 03_SCRIPTS/ghidra/acs_validate_candidates.py
-    language: python
-    purpose: "Validate ACS function candidates against Ghidra's function list"
-    status: WORKING
-    dependencies: ["ghidra_headless"]
-    last_verified: "M5"
-    lines_of_estimate: 130
-
-  - name: acs_validate_headless
-    path: 03_SCRIPTS/ghidra/acs_validate_headless.py
-    language: python
-    purpose: "Headless validation wrapper for Ghidra analysis"
-    status: WORKING
-    dependencies: ["ghidra_headless"]
-    last_verified: "M5"
-    lines_of_estimate: 100
-
-  - name: acs_can_investigate
-    path: 03_SCRIPTS/ghidra/acs_can_investigate.py
-    language: python
-    purpose: "Investigate FlexCAN register access in Ghidra analysis"
-    status: WORKING
-    dependencies: ["ghidra_headless"]
-    last_verified: "M5"
-    lines_of_estimate: 180
-
-  - name: acs_diag_investigate
-    path: 03_SCRIPTS/ghidra/acs_diag_investigate.py
-    language: python
-    purpose: "Investigate diagnostic dispatch tables in Ghidra analysis"
-    status: WORKING
-    dependencies: ["ghidra_headless"]
-    last_verified: "M5"
-    lines_of_estimate: 160
-
-  - name: acs_scheduler_narrow
-    path: 03_SCRIPTS/ghidra/acs_scheduler_narrow.py
-    language: python
-    purpose: "Narrow scheduler candidates using multi-criteria scoring"
-    status: WORKING
-    dependencies: ["ghidra_headless"]
-    last_verified: "M5"
-    lines_of_estimate: 170
-
-  - name: acs_seed_analysis
-    path: 03_SCRIPTS/ghidra/acs_seed_analysis.py
-    language: python
-    purpose: "Analyze security access seed/key patterns in Ghidra"
-    status: WORKING
-    dependencies: ["ghidra_headless"]
-    last_verified: "M10"
-    lines_of_estimate: 120
-
-  - name: acs_milestone6_investigate
-    path: 03_SCRIPTS/ghidra/acs_milestone6_investigate.py
-    language: python
-    purpose: "Milestone 6 Ghidra investigation (app entry confirmation)"
-    status: WORKING
-    dependencies: ["ghidra_headless"]
-    last_verified: "M6"
-    lines_of_estimate: 200
-
-  - name: acs_milestone7_investigate
-    path: 03_SCRIPTS/ghidra/acs_milestone7_investigate.py
-    language: python
-    purpose: "Milestone 7 Ghidra investigation (interrupt/timer tracing)"
-    status: WORKING
-    dependencies: ["ghidra_headless"]
-    last_verified: "M7"
-    lines_of_estimate: 220
-
-  - name: acs_milestone8_investigate
-    path: 03_SCRIPTS/ghidra/acs_milestone8_investigate.py
-    language: python
-    purpose: "Milestone 8 Ghidra investigation (SiU_MIDR, calibration)"
-    status: WORKING
-    dependencies: ["ghidra_headless"]
-    last_verified: "M8"
-    lines_of_estimate: 180
-
-  # ---- Graph Generation ----
-  - name: phase7_generate
-    path: 05_KNOWLEDGE_BASE/_graph/phase7_generate.ps1
-    language: powershell
-    purpose: "Graph generation — entity YAML, edges, id_registry from CSV indexes"
-    status: WORKING
-    dependencies: ["processor_index.csv", "controller_index.csv", "protocol_index.csv", "tool_index.csv"]
-    last_verified: "M14"
-    lines_of_estimate: 154
-
-broken_references:
-  - description: "acs_orchestrator.ps1 referenced in README but did not exist before M14"
-    path: README.md
-    reference_type: "documentation_only"
-    status: RESOLVED_IN_M14
+excluded_source:
+  - path: "03_SCRIPTS/modules/acs_explain_functions.py"
+    reason: "Default output reproduces decompiled C and raw disassembly."
+  - path: "03_SCRIPTS/modules/acs_graph_updater.py"
+    reason: "Mutates canonical evidence without dry-run, atomic-write, backup, and confirmation gates."
+  - path: "03_SCRIPTS/ghidra/* (except listed safe source)"
+    reason: "Dump-specific addresses, identifiers, or decompilation export behavior."

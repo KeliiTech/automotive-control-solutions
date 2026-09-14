@@ -1,12 +1,8 @@
 # ACS Module: acs_hardware_probe.ps1
 # Purpose: Discover and inventory connected automotive hardware interfaces
 # Inputs: None (reads system PnP/WMI)
-# Outputs: Machine-readable YAML to stdout; optional -OutFile path
-# Usage: & .\acs_hardware_probe.ps1 [-OutFile "path.yaml"]
-
-param(
-    [string]$OutFile = ""
-)
+# Outputs: Machine-readable YAML to stdout
+# Usage: & .\acs_hardware_probe.ps1
 
 $timestamp = Get-Date -Format "yyyy-MM-ddTHH:mm:ss"
 $results = @()
@@ -85,7 +81,3 @@ if (Test-Path $j2534Path) {
 }
 
 Write-Output "---"
-
-if ($OutFile) {
-    Write-Output "# Results also saved to: $OutFile"
-}

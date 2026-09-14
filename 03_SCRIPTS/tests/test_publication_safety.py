@@ -64,3 +64,38 @@ def test_hardware_probe_hashes_instance_identity_before_output():
     )
     assert "instance_fingerprint:" in text
     assert "instance_id:" not in text
+    assert "OutFile" not in text
+
+
+def test_identifier_and_descriptor_outputs_are_private_opt_in():
+    identifier = (ROOT / "03_SCRIPTS" / "modules" / "acs_identifier_extract.ps1").read_text(
+        encoding="utf-8", errors="replace"
+    )
+    descriptor = (ROOT / "03_SCRIPTS" / "modules" / "acs_gm_descriptor_parser.ps1").read_text(
+        encoding="utf-8", errors="replace"
+    )
+    assert "[switch]$PrivateOutput" in identifier
+    assert '[REDACTED-VIN]' in identifier
+    assert "if ($PrivateOutput)" in identifier
+    assert "[switch]$PrivateOutput" in descriptor
+    assert "if ($PrivateOutput)" in descriptor
+    assert "$lastDescriptorStart" in descriptor
+    assert "$i -le $lastDescriptorStart" in descriptor
+
+
+def test_pipeline_does_not_persist_absolute_source_path():
+    text = (ROOT / "03_SCRIPTS" / "pipeline" / "acs_ingest_firmware.ps1").read_text(
+        encoding="utf-8", errors="replace"
+    )
+    assert "firmware     = $fwName" in text
+    assert '"**Firmware:** $fwName"' in text
+    assert "firmware     = $FirmwarePath" not in text
+    assert '"**Firmware:** $FirmwarePath"' not in text
+
+
+def test_heartbeat_schema_uses_neutral_id_and_redaction_contract():
+    schema = (ROOT / "07_SANDBOX" / "schemas" / "heartbeat-event.schema.json").read_text(
+        encoding="utf-8", errors="replace"
+    )
+    assert '"$id": "urn:acs:schema:heartbeat-event:1"' in schema
+    assert "redacted" in schema.lower()

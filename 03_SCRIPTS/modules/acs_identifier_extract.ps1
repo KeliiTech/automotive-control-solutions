@@ -1,13 +1,14 @@
 # ACS Module: acs_identifier_extract.ps1
 # Purpose: Extract printable identifiers from firmware binary (GM PNs, VIN, Continental markers, OS IDs)
-# Inputs: -FilePath (path to .bin), -MinLength (min string length, default 6)
+# Inputs: -FilePath, -MinLength, optional -PrivateOutput for raw identifiers
 # Outputs: Machine-readable YAML with categorized identifiers
 # Usage: & .\acs_identifier_extract.ps1 -FilePath "dump.bin" [-MinLength 6]
 
 param(
     [Parameter(Mandatory=$true)]
     [string]$FilePath,
-    [int]$MinLength = 6
+    [int]$MinLength = 6,
+    [switch]$PrivateOutput
 )
 
 if (-not (Test-Path $FilePath)) {
@@ -52,7 +53,7 @@ Write-Output "# ACS Identifier Extraction Report"
 Write-Output "# Generated: $timestamp"
 Write-Output "# Module: acs_identifier_extract.ps1"
 Write-Output "---"
-Write-Output "file: `"$FilePath`""
+Write-Output "file: `"$([System.IO.Path]::GetFileName($FilePath))`""
 Write-Output "size_bytes: $size"
 Write-Output "total_strings_found: $($strings.Count)"
 Write-Output "min_length: $MinLength"
@@ -66,7 +67,11 @@ foreach ($pn in $gmPartNumbers | Select-Object -First 20) {
 Write-Output "vin_candidates:"
 foreach ($vin in $vinCandidates | Select-Object -First 5) {
     Write-Output "  - offset: `"0x$($vin.Offset.ToString('X6'))`""
-    Write-Output "    value: `"$($vin.Text)`""
+    if ($PrivateOutput) {
+        Write-Output "    value: `"$($vin.Text)`""
+    } else {
+        Write-Output "    value: `"[REDACTED-VIN]`""
+    }
     # Basic WMI decode
     $wmi = $vin.Text.Substring(0, 3)
     $wmiNote = switch -Wildcard ($wmi) {

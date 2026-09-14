@@ -13,8 +13,7 @@
 **/.hermes/
 
 # Preservation inventories and host-specific evidence
-00_INVENTORY/*
-!00_INVENTORY/ACS_INTERFACE_INVENTORY_2026-09-02.md
+00_INVENTORY/
 02_ASSETS/
 03_TOOLS_NOTES/
 06_REPORTS/
@@ -26,9 +25,22 @@
 # Firmware, licensed/vendor material, and derived reverse-engineering output
 01_ASSETS/
 04_ANALYSIS/
-05_KNOWLEDGE_BASE/
+05_KNOWLEDGE_BASE/*
+!05_KNOWLEDGE_BASE/protocol_library/
+05_KNOWLEDGE_BASE/protocol_library/*
+!05_KNOWLEDGE_BASE/protocol_library/README.md
+!05_KNOWLEDGE_BASE/research_library/
+05_KNOWLEDGE_BASE/research_library/*
+!05_KNOWLEDGE_BASE/research_library/legal_acs_boundaries.yaml
 full_decompilation.c
-03_SCRIPTS/ghidra/
+03_SCRIPTS/ghidra/*
+!03_SCRIPTS/ghidra/PUBLICATION_README.md
+!03_SCRIPTS/ghidra/acs_seed_analysis.py
+!03_SCRIPTS/ghidra/acs_siu_midr_probe.py
+!03_SCRIPTS/ghidra/acs_validate_candidates.py
+!03_SCRIPTS/ghidra/acs_validate_headless.py
+03_SCRIPTS/modules/acs_explain_functions.py
+03_SCRIPTS/modules/acs_graph_updater.py
 
 # Runtime evidence, captures, databases, logs, and backups
 **/*.log

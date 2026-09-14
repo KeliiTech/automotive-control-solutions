@@ -37,7 +37,7 @@ New-Item -ItemType Directory -Force $outputDir | Out-Null
 $results = @{
     run_id       = $runId
     timestamp    = (Get-Date -Format "yyyy-MM-ddTHH:mm:ss")
-    firmware     = $FirmwarePath
+    firmware     = $fwName
     project_id   = $ProjectId
     expected_hash = $ExpectedHash
     stages       = @{}
@@ -225,7 +225,7 @@ $mdLines = @()
 $mdLines += "# ACS Pipeline Run: $runId"
 $mdLines += ""
 $mdLines += "**Date:** $dateLabel"
-$mdLines += "**Firmware:** $FirmwarePath"
+$mdLines += "**Firmware:** $fwName"
 $mdLines += "**Project:** $projLabel"
 $mdLines += "**Overall:** $overallStatus"
 $mdLines += ""

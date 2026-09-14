@@ -1,0 +1,27 @@
+# ACS Legal Entity — Project Boundaries & Ethical Framework
+# Canonical entity: legal:acs_boundaries
+# Defines the legal and ethical boundaries for ACS activities
+
+id: legal:acs_boundaries
+canonical: true
+type: legal_framework
+display_name: "ACS Project Boundaries and Ethical Framework"
+confidence: CONFIRMED
+
+principles:
+  - "Only analyze firmware dumps provided by the project stakeholder"
+  - "No circumvention of copyright protection or access controls"
+  - "No distribution of proprietary firmware binaries"
+  - "All analysis stays within reverse-engineering for research purposes"
+  - "Vehicle identification based on embedded identifiers, not odometer or owner data"
+
+scope:
+  - "Firmware reverse engineering for educational and tuning research"
+  - "Protocol analysis for diagnostic tool development"
+  - "Calibration map identification for aftermarket tuning"
+
+boundaries:
+  - "ACS does not modify vehicle emissions control systems"
+  - "ACS does not remove or disable DPF/SCR/DEF systems"
+  - "ACS does not reprogram or flash controllers without owner consent"
+  - "ACS does not distribute copyrighted calibration data"

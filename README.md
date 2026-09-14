@@ -26,7 +26,6 @@ Firmware, processor documentation, service information, and verified evidence ar
 - Multi-scanner and heavy-duty roadmap: `02_DOCS/MULTI_SCANNER_HEAVY_DUTY_ROADMAP.md`
 - ETAS INCA boundary: `02_DOCS/ETAS_INCA_INTEGRATION_BOUNDARY.md`
 - Published automation boundary: `03_SCRIPTS/README.md`
-- Current redacted interface inventory: `00_INVENTORY/ACS_INTERFACE_INVENTORY_2026-09-02.md`
 - GitHub publication boundary: `02_DOCS/GITHUB_REPOSITORY.md`
 
 The following reports and evidence paths are historical local references and remain excluded from GitHub:

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://justinmobilellc.local/acs/heartbeat-event.schema.json",
+  "$id": "urn:acs:schema:heartbeat-event:1",
   "title": "ACS Heartbeat Event",
   "type": "object",
   "required": ["timestamp", "category", "action"],
@@ -11,7 +11,10 @@
       "enum": ["session", "heartbeat", "device", "process", "j2534", "serial_port", "tcp_endpoint"]
     },
     "action": {"type": "string", "minLength": 1},
-    "data": {"type": "object"}
+    "data": {
+      "type": "object",
+      "description": "Sanitized metadata only. Secrets, VINs, serials, customer identifiers, raw captures, and private paths must be redacted before persistence or publication."
+    }
   },
   "additionalProperties": false
 }

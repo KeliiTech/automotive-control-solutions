@@ -9,7 +9,8 @@ param(
     [Parameter(Mandatory=$true)]
     [string]$FilePath,
     [int]$SearchStart = 0x0,
-    [int]$SearchEnd = 0
+    [int]$SearchEnd = 0,
+    [switch]$PrivateOutput
 )
 
 if (-not (Test-Path $FilePath)) {
@@ -26,7 +27,8 @@ if ($SearchEnd -eq 0) { $SearchEnd = $size }
 $descriptors = @()
 $descriptorSize = 22
 
-for ($i = $SearchStart; $i -lt [math]::Min($SearchEnd, $size - $descriptorSize); $i++) {
+$lastDescriptorStart = [math]::Min($SearchEnd, $size) - $descriptorSize
+for ($i = $SearchStart; $i -le $lastDescriptorStart; $i++) {
     if ($bytes[$i + 2] -eq 0x20 -and $bytes[$i + 3] -eq 0x00 -and $bytes[$i + 4] -eq 0xC1) {
         # Validate: bytes[9..13] should be FF FF 00 00 00
         if ($bytes[$i + 9] -eq 0xFF -and $bytes[$i + 10] -eq 0xFF -and
@@ -56,7 +58,7 @@ Write-Output "# ACS GM Descriptor Parser Report"
 Write-Output "# Generated: $timestamp"
 Write-Output "# Module: acs_gm_descriptor_parser.ps1"
 Write-Output "---"
-Write-Output "file: `"$FilePath`""
+Write-Output "file: `"$([System.IO.Path]::GetFileName($FilePath))`""
 Write-Output "search_range: `"0x$($SearchStart.ToString('X6'))-0x$($SearchEnd.ToString('X6'))`""
 Write-Output "descriptor_format: `"index(2) 20_00_C1(3) checksum_cand(2) rev(2) FF_FF_00_00_00(5) part_number(8)`""
 Write-Output "descriptor_size: $descriptorSize"
@@ -69,6 +71,8 @@ foreach ($d in $descriptors) {
     Write-Output "    checksum_candidate: `"0x$($d.ChkCand.ToString('X4'))`""
     Write-Output "    revision: `"$($d.Revision)`""
     Write-Output "    part_number: `"$($d.PartNumber)`""
-    Write-Output "    raw_hex: `"$($d.RawHex)`""
+    if ($PrivateOutput) {
+        Write-Output "    raw_hex: `"$($d.RawHex)`""
+    }
 }
 Write-Output "---"
