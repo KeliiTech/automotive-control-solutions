@@ -1,0 +1,171 @@
+{
+  "calset": "calset:stock_55543455",
+  "firmware": "fw:stock_dump_55543455",
+  "controller_family": "ACDelco E98 (MPC5674F)",
+  "claimed_addresses_total": 853,
+  "regions": [
+    {
+      "id": "calreg:winols_cluster_1",
+      "display_name": "WinOLS Cluster 1 \u2014 Dense calibration (Ke/Kt/Ka naming)",
+      "confidence": "CONFIRMED",
+      "start": 263364,
+      "end": 355303,
+      "count": 465,
+      "content_type": "dense_calibration_data",
+      "prefixes": [
+        {
+          "prefix": "KeSCRC",
+          "count": 86,
+          "description": "SCR calibration constant_candidate"
+        },
+        {
+          "prefix": "KeSCRI",
+          "count": 82,
+          "description": "SCR injection constant_candidate"
+        },
+        {
+          "prefix": "KeDPFC",
+          "count": 45,
+          "description": "DPF constant_candidate"
+        },
+        {
+          "prefix": "KtDPFC",
+          "count": 38,
+          "description": "DPF table_candidate"
+        },
+        {
+          "prefix": "KeNOXI",
+          "count": 35,
+          "description": "NOx constant_candidate"
+        },
+        {
+          "prefix": "KeOXYD",
+          "count": 30,
+          "description": "Oxygen/diagnostic constant_candidate"
+        },
+        {
+          "prefix": "KaDPFC",
+          "count": 28,
+          "description": "DPF curve/array_candidate"
+        },
+        {
+          "prefix": "KeEGTI",
+          "count": 22,
+          "description": "EGT/intake constant_candidate"
+        },
+        {
+          "prefix": "KeSCRD",
+          "count": 18,
+          "description": "SCR diagnostic constant_candidate"
+        },
+        {
+          "prefix": "KeSCRF",
+          "count": 16,
+          "description": "SCR function/freeze_candidate"
+        }
+      ],
+      "level": "REGION"
+    },
+    {
+      "id": "calreg:winols_cluster_2",
+      "display_name": "WinOLS Cluster 2 \u2014 Mixed calibration + data tables",
+      "confidence": "LIKELY",
+      "start": 460748,
+      "end": 720064,
+      "count": 193,
+      "content_type": "mixed_calibration_and_tables",
+      "prefixes": [
+        {
+          "prefix": "KeSCRC",
+          "count": 28,
+          "description": "SCR calibration constant_candidate"
+        },
+        {
+          "prefix": "KeSCRI",
+          "count": 26,
+          "description": "SCR injection constant_candidate"
+        },
+        {
+          "prefix": "KeSCRD",
+          "count": 24,
+          "description": "SCR diagnostic constant_candidate"
+        },
+        {
+          "prefix": "KeOXYD",
+          "count": 18,
+          "description": "Oxygen/diagnostic constant_candidate"
+        },
+        {
+          "prefix": "KeDPFC",
+          "count": 15,
+          "description": "DPF constant_candidate"
+        },
+        {
+          "prefix": "KtDPFC",
+          "count": 12,
+          "description": "DPF table_candidate"
+        },
+        {
+          "prefix": "KeNOXI",
+          "count": 10,
+          "description": "NOx constant_candidate"
+        },
+        {
+          "prefix": "KaSOTC",
+          "count": 8,
+          "description": "Soot sensor curve_candidate"
+        }
+      ],
+      "level": "REGION"
+    },
+    {
+      "id": "calreg:winols_cluster_3",
+      "display_name": "WinOLS Cluster 3 \u2014 Sparse enable/disable flags",
+      "confidence": "LIKELY",
+      "start": 739516,
+      "end": 811857,
+      "count": 16,
+      "content_type": "sparse_calibration",
+      "prefixes": [],
+      "level": "REGION"
+    },
+    {
+      "id": "calreg:winols_cluster_4",
+      "display_name": "WinOLS Cluster 4 \u2014 Emissions/SCR/DPF calibration",
+      "confidence": "CONFIRMED",
+      "start": 1357893,
+      "end": 1433980,
+      "count": 179,
+      "content_type": "emissions_calibration",
+      "prefixes": [
+        {
+          "prefix": "KaDPFC",
+          "count": 52,
+          "description": "DPF curve/array_candidate"
+        },
+        {
+          "prefix": "KeDPFC",
+          "count": 10,
+          "description": "DPF constant_candidate"
+        },
+        {
+          "prefix": "KtDPFC",
+          "count": 8,
+          "description": "DPF table_candidate"
+        },
+        {
+          "prefix": "KeSCRD",
+          "count": 16,
+          "description": "SCR diagnostic constant_candidate"
+        },
+        {
+          "prefix": "KeSCRF",
+          "count": 10,
+          "description": "SCR function/freeze_candidate"
+        }
+      ],
+      "level": "REGION"
+    }
+  ],
+  "addresses": []
+}

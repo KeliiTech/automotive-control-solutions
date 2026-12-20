@@ -1,0 +1,69 @@
+{
+  "controller": "e98",
+  "image_size": 4194304,
+  "sum_engine": "word_sum_twos_complement_be",
+  "cvn_engine": "crc16_gm_byteswap",
+  "source": "PCM Hammer (E98 fork) FileValidator.cs E98Layout, reproduced and validated 2026-12-19",
+  "segments": [
+    {
+      "name": "OS",
+      "addr_ptr": 131126,
+      "cvn_offset": 48,
+      "cvn_blocks_ptr": 131142,
+      "cvn_blocks_count": 4,
+      "sum_offset": 16,
+      "sum_blocks_ptr": 131174,
+      "sum_blocks_count": 3
+    },
+    {
+      "name": "System",
+      "addr_ptr": 131202,
+      "cvn_offset": 32,
+      "cvn_blocks_ptr": 131210,
+      "cvn_blocks_count": 2,
+      "sum_offset": 0,
+      "sum_blocks_ptr": 131226,
+      "sum_blocks_count": 1
+    },
+    {
+      "name": "Fuel",
+      "addr_ptr": 131238,
+      "cvn_offset": 32,
+      "cvn_blocks_ptr": 131246,
+      "cvn_blocks_count": 2,
+      "sum_offset": 0,
+      "sum_blocks_ptr": 131262,
+      "sum_blocks_count": 1
+    },
+    {
+      "name": "Speedo",
+      "addr_ptr": 131274,
+      "cvn_offset": 32,
+      "cvn_blocks_ptr": 131282,
+      "cvn_blocks_count": 2,
+      "sum_offset": 0,
+      "sum_blocks_ptr": 131298,
+      "sum_blocks_count": 1
+    },
+    {
+      "name": "EngineDiag",
+      "addr_ptr": 131310,
+      "cvn_offset": 32,
+      "cvn_blocks_ptr": 131318,
+      "cvn_blocks_count": 2,
+      "sum_offset": 0,
+      "sum_blocks_ptr": 131334,
+      "sum_blocks_count": 1
+    },
+    {
+      "name": "Engine",
+      "addr_ptr": 131346,
+      "cvn_offset": 32,
+      "cvn_blocks_ptr": 131354,
+      "cvn_blocks_count": 2,
+      "sum_offset": 0,
+      "sum_blocks_ptr": 131370,
+      "sum_blocks_count": 1
+    }
+  ]
+}

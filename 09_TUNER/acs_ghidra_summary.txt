@@ -1,0 +1,5 @@
+program: Stock_Dump_55543455_ORIGINAL.bin
+language: PowerPC:BE:64:VLE-32addr
+compiler: default
+block: ram 00000000-003fffff size=4194304
+functions: 0

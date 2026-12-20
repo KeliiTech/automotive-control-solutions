@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<XDFFORMAT version="1.70">
+  <XDFHEADER>
+    <flags>0x1</flags>
+    <description>ACS E98 (MPC5674F) definitions — REGION level, converted from ACS calibration_library 2026-12-19. Individual WinOLS addresses not present in source library.</description>
+    <BASEOFFSET offset="0" subtract="0" />
+  </XDFHEADER>
+  <XDFCONSTANT>
+    <title>calreg:winols_cluster_1 — dense_calibration_data (REGION, 465 WinOLS items)</title>
+    <description>Range 0x404c4-0x56be7; confidence CONFIRMED; region-level placeholder converted from ACS cluster record — not an individual map.</description>
+    <CATEGORYMEM index="0" category="17" />
+    <EMBEDDEDDATA mmedaddress="0x404c4" mmedelementsizebits="16" />
+    <units>region</units>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT>
+    <title>calreg:winols_cluster_2 — mixed_calibration_and_tables (REGION, 193 WinOLS items)</title>
+    <description>Range 0x707cc-0xafcc0; confidence LIKELY; region-level placeholder converted from ACS cluster record — not an individual map.</description>
+    <CATEGORYMEM index="0" category="17" />
+    <EMBEDDEDDATA mmedaddress="0x707cc" mmedelementsizebits="16" />
+    <units>region</units>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT>
+    <title>calreg:winols_cluster_3 — sparse_calibration (REGION, 16 WinOLS items)</title>
+    <description>Range 0xb48bc-0xc6351; confidence LIKELY; region-level placeholder converted from ACS cluster record — not an individual map.</description>
+    <CATEGORYMEM index="0" category="17" />
+    <EMBEDDEDDATA mmedaddress="0xb48bc" mmedelementsizebits="16" />
+    <units>region</units>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT>
+    <title>calreg:winols_cluster_4 — emissions_calibration (REGION, 179 WinOLS items)</title>
+    <description>Range 0x14b845-0x15e17c; confidence CONFIRMED; region-level placeholder converted from ACS cluster record — not an individual map.</description>
+    <CATEGORYMEM index="0" category="17" />
+    <EMBEDDEDDATA mmedaddress="0x14b845" mmedelementsizebits="16" />
+    <units>region</units>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+</XDFFORMAT>

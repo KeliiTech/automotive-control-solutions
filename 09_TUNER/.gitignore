@@ -1,0 +1,6 @@
+work/
+out/
+.venv/
+tools/
+__pycache__/
+ghidra/

@@ -1,0 +1,69 @@
+{
+  "controller": "e92",
+  "image_size": 4194304,
+  "sum_engine": "word_sum_twos_complement_be",
+  "cvn_engine": "crc16_gm_byteswap",
+  "source": "PCM Hammer FileValidator.cs E92Layout (six master segments only; E92 also has extra 32-bit sums + protected boot block not covered by this spec). NOT verified against a real E92 image \u2014 no E92 dump in hand.",
+  "segments": [
+    {
+      "name": "OS",
+      "addr_ptr": 786726,
+      "cvn_offset": 288,
+      "cvn_blocks_ptr": 786742,
+      "cvn_blocks_count": 3,
+      "sum_offset": 256,
+      "sum_blocks_ptr": 786766,
+      "sum_blocks_count": 2
+    },
+    {
+      "name": "System",
+      "addr_ptr": 786786,
+      "cvn_offset": 32,
+      "cvn_blocks_ptr": 786794,
+      "cvn_blocks_count": 2,
+      "sum_offset": 0,
+      "sum_blocks_ptr": 786810,
+      "sum_blocks_count": 1
+    },
+    {
+      "name": "Fuel",
+      "addr_ptr": 786822,
+      "cvn_offset": 32,
+      "cvn_blocks_ptr": 786830,
+      "cvn_blocks_count": 2,
+      "sum_offset": 0,
+      "sum_blocks_ptr": 786846,
+      "sum_blocks_count": 1
+    },
+    {
+      "name": "Speedo",
+      "addr_ptr": 786858,
+      "cvn_offset": 32,
+      "cvn_blocks_ptr": 786866,
+      "cvn_blocks_count": 2,
+      "sum_offset": 0,
+      "sum_blocks_ptr": 786882,
+      "sum_blocks_count": 1
+    },
+    {
+      "name": "EngineDiag",
+      "addr_ptr": 786894,
+      "cvn_offset": 32,
+      "cvn_blocks_ptr": 786902,
+      "cvn_blocks_count": 2,
+      "sum_offset": 0,
+      "sum_blocks_ptr": 786918,
+      "sum_blocks_count": 1
+    },
+    {
+      "name": "Engine",
+      "addr_ptr": 786930,
+      "cvn_offset": 32,
+      "cvn_blocks_ptr": 786938,
+      "cvn_blocks_count": 2,
+      "sum_offset": 0,
+      "sum_blocks_ptr": 786954,
+      "sum_blocks_count": 1
+    }
+  ]
+}
