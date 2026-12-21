@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "acs-tuner"
-version = "0.2.0"
+version = "0.3.0"
 description = "ACS own-use tuning tool — integrated component of Automotive Control Solutions (09_TUNER). E98/MPC5674F identity, checksum attack/verify, definitions bridge, bench-only transport scaffold."
 requires-python = ">=3.11"
 

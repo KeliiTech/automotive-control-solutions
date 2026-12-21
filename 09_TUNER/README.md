@@ -79,3 +79,11 @@ refuse-if-unverified rule as the CLI, run the simulated transport demo,
 and use an experimental read-only ELM327 probe (bench-guarded). Start it
 with \`start_acs.bat\` (Windows) or \`start_acs.sh\` (Linux/Termux);
 see \`README_FRONTEND.md\`. Code lives in \`ui/\` (stdlib-only server).
+
+## Desktop app (app/)
+
+A native windowed application (PySide6/Qt) lives in `app/` — no browser,
+no local server. Dashboard, Firmware view (segment map, entropy graph,
+preserved Ghidra function browser), Maps, tune sandbox, and the Connect
+screen with the simulator and the read-only ELM327/Vpecker probe. See
+`app/README_APP.md`. Packaged builds are on the GitHub release page.
