@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACS Tuner Console</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>ACS Tuner Console</h1>
+  <p class="tagline">Look inside a controller file, check its safety numbers,
+     and try changes safely — on a copy, never on your original.</p>
+  <div id="file-banner" class="banner hidden"></div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="open">1 · Open a file</button>
+  <button class="tab" data-tab="defs">2 · Settings list</button>
+  <button class="tab" data-tab="tune">3 · Try a change</button>
+  <button class="tab" data-tab="connect">4 · Connect</button>
+</nav>
+
+<main>
+<!-- ======================= OPEN ======================= -->
+<section id="tab-open" class="panel active">
+  <h2>Open a controller file</h2>
+  <p>A controller file (often called a “dump”) is a copy of everything inside
+     a vehicle computer. This app only ever <strong>reads</strong> your
+     original file.</p>
+
+  <div class="card">
+    <h3>Send a file from this device</h3>
+    <input type="file" id="upload-input">
+    <button class="big" id="upload-btn">Send file</button>
+    <p class="msg" id="upload-msg"></p>
+  </div>
+
+  <div class="card">
+    <h3>…or type where the file lives on this computer</h3>
+    <input type="text" id="path-input" placeholder="Example: /home/kelii/Downloads/my_controller.bin">
+    <button class="big" id="path-btn">Open file</button>
+    <div id="samples"></div>
+    <p class="msg" id="path-msg"></p>
+  </div>
+
+  <div id="identify-card" class="card hidden">
+    <h3>What is this file?</h3>
+    <div id="identity-body"></div>
+    <h3>Safety numbers</h3>
+    <p class="small">Every part of the file carries safety numbers that must
+       add up. If they do, the file is whole and untampered. If they don't,
+       something changed it.</p>
+    <div id="checksum-body"></div>
+    <div id="segment-body"></div>
+  </div>
+</section>
+
+<!-- ======================= DEFINITIONS ======================= -->
+<section id="tab-defs" class="panel">
+  <h2>Settings list</h2>
+  <p>These are the named settings inside the controller file — the things a
+     tuner can change. Search by name, or by position in the file.</p>
+  <p class="small" id="pack-label"></p>
+  <input type="text" id="def-search" placeholder="Search settings…  (try: fan, DPF, speed)">
+  <div id="def-list"></div>
+  <button class="big hidden" id="def-more">Show more</button>
+  <div id="def-detail" class="card hidden"></div>
+</section>
+
+<!-- ======================= TUNE ======================= -->
+<section id="tab-tune" class="panel">
+  <h2>Try a change — safe sandbox</h2>
+  <p>Changes happen on a <strong>working copy</strong>. Your original file is
+     never touched. After each change the app re-checks the safety numbers:
+     if they don't add up, the change is <strong>refused and thrown
+     away</strong> — no exceptions.</p>
+  <div id="tune-nofile" class="card">Open a controller file first (tab 1).</div>
+  <div id="tune-main" class="hidden">
+    <div class="card">
+      <h3>Setting</h3>
+      <p id="tune-setting-name">Pick a setting from tab 2, or type a position below.</p>
+      <label>Position in the file (hex)
+        <input type="text" id="tune-address" placeholder="0x40E68">
+      </label>
+      <button class="big" id="tune-load">Show values</button>
+      <div id="tune-values"></div>
+    </div>
+    <div class="card">
+      <h3>New value</h3>
+      <p class="small">Tap a value above to choose which one to change.</p>
+      <label>Which value (number in the list)
+        <input type="number" id="tune-index" value="0" min="0">
+      </label>
+      <label>New value (0 – 65535)
+        <input type="number" id="tune-value" min="0" max="65535">
+      </label>
+      <label class="check">
+        <input type="checkbox" id="tune-fix" checked>
+        Fix the safety numbers after my change (recommended)
+      </label>
+      <p class="small">Untick the box to see what happens when the safety fix
+         is skipped — the change gets refused. That is on purpose.</p>
+      <button class="big primary" id="tune-apply">Apply change to working copy</button>
+      <div id="tune-result"></div>
+    </div>
+    <div class="card">
+      <h3>Working copy</h3>
+      <div id="tune-state"></div>
+      <button class="big danger" id="tune-reset">Throw away my working copy</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= CONNECT ======================= -->
+<section id="tab-connect" class="panel">
+  <h2>Connect to a controller</h2>
+  <div id="transport-list"></div>
+
+  <div class="card">
+    <h3>Practice device (simulator)</h3>
+    <p>Pretends to be a controller, using the file you opened. It answers
+       questions exactly like the real read path, so you can practise safely.</p>
+    <p class="badge">SIMULATOR</p>
+    <button class="big" id="sim-btn">Run the practice read</button>
+    <div id="sim-result"></div>
+  </div>
+
+  <div class="card">
+    <h3>ELM327 plug — live readings</h3>
+    <p class="badge warn">EXPERIMENTAL · READ-ONLY</p>
+    <p>An ELM327 plug goes in the car's diagnostic socket. This probe can only
+       <strong>ask questions</strong> — plug identity and basic live readings
+       (engine speed, vehicle speed, temperatures). It cannot write anything,
+       and there is no flashing anywhere in this app.</p>
+    <label>Plug type
+      <select id="elm-mode">
+        <option value="wifi">WiFi plug</option>
+        <option value="serial">Bluetooth / USB plug (serial port)</option>
+      </select>
+    </label>
+    <div id="elm-wifi">
+      <label>Plug address <input type="text" id="elm-host" value="192.168.0.10"></label>
+      <label>Port <input type="number" id="elm-port" value="35000"></label>
+    </div>
+    <div id="elm-serial" class="hidden">
+      <label>Serial port <input type="text" id="elm-device" value="/dev/rfcomm0"></label>
+      <label>Speed <input type="number" id="elm-baud" value="38400"></label>
+    </div>
+    <fieldset>
+      <legend>Safety first — all three boxes must be ticked</legend>
+      <label class="check"><input type="checkbox" id="elm-chk-power">
+        Power is safe (bench supply, or the vehicle is parked safely)</label>
+      <label class="check"><input type="checkbox" id="elm-chk-mine">
+        This is a spare/test controller, or my own vehicle</label>
+      <label class="check"><input type="checkbox" id="elm-chk-present">
+        I am present and watching</label>
+    </fieldset>
+    <fieldset>
+      <legend>Readings to ask for</legend>
+      <label class="check"><input type="checkbox" class="elm-pid" value="010C" checked> Engine speed</label>
+      <label class="check"><input type="checkbox" class="elm-pid" value="010D" checked> Vehicle speed</label>
+      <label class="check"><input type="checkbox" class="elm-pid" value="0105"> Coolant temperature</label>
+      <label class="check"><input type="checkbox" class="elm-pid" value="0111"> Throttle position</label>
+    </fieldset>
+    <button class="big" id="elm-btn">Ask the plug (read-only)</button>
+    <div id="elm-result"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p class="small">ACS Tuner Console — part of Automotive Control Solutions (09_TUNER).
+     Runs on this computer only; nothing leaves this machine.</p>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>

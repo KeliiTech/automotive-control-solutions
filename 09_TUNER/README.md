@@ -69,3 +69,13 @@ PYTHONPATH=src .venv/bin/python -m acs_tuner.cli transport-demo <dump>
 No live ECU connection exists in this build. A bench session (PCM
 Hammer E98 path: kernel load 0x40000400, CAN 0x7E0/0x7E8, FlexCAN A)
 is a separate, separately authorized task.
+
+## Front end — ACS Tuner Console (added 2026-12-20)
+
+A local web app wraps this backend so a non-programmer can use it:
+open a dump, see the identity and per-segment checksum verdicts, browse
+the definitions pack, try edits in a sandbox that enforces the same
+refuse-if-unverified rule as the CLI, run the simulated transport demo,
+and use an experimental read-only ELM327 probe (bench-guarded). Start it
+with \`start_acs.bat\` (Windows) or \`start_acs.sh\` (Linux/Termux);
+see \`README_FRONTEND.md\`. Code lives in \`ui/\` (stdlib-only server).
