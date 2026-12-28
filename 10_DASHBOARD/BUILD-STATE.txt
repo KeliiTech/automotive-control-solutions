@@ -1,0 +1,256 @@
+ACS OBD DASHBOARD - BUILD STATE (post Build 3 deploy + Tailscale
+sync pipeline)
+Written 2026-12-26 ~01:59 HST (11:59 UTC). Builds 1 and 2 complete.
+Build 3 (J2534 Transport) is BUILT and PREPARED; its proof gate
+still waits on the his-hands unit connection (see Build 3 state,
+kept below). The Tailscale sync pipeline (Justin's directed
+addition, 2026-12-26 01:44 HST) is BUILT, DEPLOYED and PROVEN end
+to end - see SYNC PIPELINE. Supersedes the post-Build-3 copy.
+
+SYNC PIPELINE - TABLET -> THE LINUX (proven 2026-12-26 11:51-11:58
+UTC):
+- /root/obd-dash/sync_home.py - the sync pass. Local-first,
+  store-and-forward: the tablet saves first (scans, session logs,
+  research, in the car's folder as always); each pass pushes
+  new/changed files home by rsync over ssh to Kelii
+  (kelii@100.103.60.15) using the tablet's own Termux key
+  (~/.ssh/id_ed25519, comment s9-ultra). rsync 3.5.0 installed
+  seat-locally in her Debian for this (Kelii runs 3.5.2).
+- Manifest: /root/obd-dash/sync-manifest.json maps every vehicle-
+  relative path to {size, sha256, sent_ts} of the copy that is
+  home. A file is marked sent only if its hash after the transfer
+  still matches the hash transferred; a file that changed mid-pass
+  (the live session log, which grows every poll) is deferred and
+  retried on the next pass - its earlier content is already home
+  from the rsync, it is just not marked current yet.
+- Triggers: (1) the dashboard fires a detached pass the moment a
+  scan completes; (2) the research worker runs a pass at the end
+  of every queue pass (anything it filed goes home); (3) a
+  periodic pass inside the dashboard service - first ~1 minute
+  after start, then every ~5 minutes. A lock file keeps passes
+  from overlapping. Offline = the pass aborts at the reachability
+  check, marks nothing, and the queue holds for the next pass.
+  No network never blocks a scan.
+- Home landing (Kelii): ~/acs-obd/ - vehicles/<VIN>/... mirror of
+  the tablet layout; INBOX/arrivals.jsonl (one line per received
+  file: ts, vin, vehicle, path, kind, size, sha256);
+  INBOX/latest.json (most recent arrival = the car being worked
+  on right now - the Kingpin pickup point); README.md documents
+  the structure, incl. the home-side processed.jsonl convention.
+  Data only; no new daemons on Kelii.
+- Dashboard surface: /api/car-history now carries a per-file sync
+  map; the Vehicles tab shows "sent home" (green) or "on tablet"
+  (amber) next to every file link in the listings, the history
+  entries and the on-file research entries.
+- PROOF (2026-12-26): hand-run first pass sent 28 files,
+  3,301,497 bytes - the Optima's scans (4 json + 4 txt), research
+  (incl. the P0043 entry + tickets), sessions, modules, profile,
+  history. Verified on Kelii: 28 of 28 manifest files byte-
+  identical (size + sha256). INBOX held 28 arrival lines;
+  latest.json named the Optima. Dashboard then showed 24 of 25
+  listed files "sent home" - the one pending was the live session
+  log, still being written. Unattended proof: a probe file
+  (vehicles/3KPF24AD2LE248016/sync-probe-20261226-115241.txt,
+  200 B) created on the tablet at 11:52:41 UTC was carried home
+  by the 11:57:30 periodic pass with no hand on it - file,
+  arrival line #29 and latest.json all on Kelii name it.
+- PERSISTENCE LIMIT (stated plainly): the sync runs only while
+  the tablet's dashboard service runs (the periodic thread lives
+  in the service; the scan/research triggers fire from it). It is
+  NOT boot-persistent - same standing limit class as the tablet's
+  other services. A tablet reboot or Termux kill pauses syncing
+  until the dashboard is started again; nothing is lost, the
+  queue is the manifest comparison itself.
+- Scope: one-way tablet -> Linux; nothing deletes on either side;
+  read-only toward the vehicle. Backups on the tablet:
+  dash.py.bak-20261226-sync-pre, page.html.bak-20261226-sync-pre,
+  research_worker.py.bak-20261226-sync-pre. Deployed in ONE
+  restart after checking /api/scan running=false; service
+  verified CONNECTED + logging immediately after (new session
+  session-20261226-115120.jsonl; RPM live ~690 at last check).
+
+BUILD 3 STATE (unchanged by the sync build):
+IDENTIFICATION - PROVEN (from the label + FCC record): FCC ID
+QOQ-GM220P / IC 5123A-GM220P are the "contains" radio-module IDs
+of the Silicon Labs BGM220P family (BLE 5.x) - the unit's wireless
+host link is Bluetooth LE. The regulatory IDs name the radio
+module only, NOT the pass-thru vendor; no vendor is claimed.
+Label: S/N 2207045277 (date-coded 2022-07-04 + sequence), M/N
+3.04, 15VDC 4A bench-power input, rugged housing. PROBABLE: an
+aftermarket J2534 / bench-programming interface of the 2022
+Chinese-aftermarket class; exact vendor/model comes from
+enumeration when the unit is connected to a host.
+DRIVER / API PATH - ESTABLISHED ON KELII: ~/j2534/
+j2534_bridge.py presents the same ELM-over-TCP face the dashboard
+speaks; running on 100.103.60.15:35001 (setsid nohup; NOT
+boot-persistent). Backend state NONE until the unit is enumerated
+- it answers AT housekeeping minimally and every vehicle request
+with NO DATA, so no false connect is possible through it.
+capture-usb.sh / capture-ble.sh wait in ~/j2534/ for the unit.
+PICKER REGISTRATION - DONE AND VERIFIED LIVE (Build 3 deploy):
+dash.py PRESETS gains "j2534" (Pass-thru - J2534 (via the Linux),
+100.103.60.15:35001); default stays "included" (Veepeak); the
+live config was never switched. Backups:
+dash.py.bak-20261226-build3-pre, page.html.bak-20261226-build3-pre.
+FILE ACCESS (Justin, 2026-12-26 01:41 HST) - DONE: read-only GET
+/api/file?vin=<VIN>&path=<relative>, path locked inside
+vehicles/<VIN>/; /api/car-history returns per-vehicle file
+listings; Vehicles tab links every artifact.
+BUILD 3 PROOF GATE - NOT YET RUN (his-hands blocker, exactly):
+baseline to match value-for-value: VIN 3KPF24AD2LE248016; ECM CAL
+BDAUP2US6B1E / CVN DCF634D4 / ECM-EngineControl; TCM CAL
+CBD0N20NS8 / CVN 71C126D2 / TCM-TransmisCtrl. HIS-HANDS STEP (one
+sitting, at home with Kelii): (1) plug the pass-thru unit into
+Kelii by USB (or power it near Kelii for the BLE capture); run the existing capture scripts from the local seat to settle vendor/model from the descriptors/advertisement.
+(2) The unit then goes on the Optima's OBD port for the gate read
+once the backend written from step 1's enumeration is in.
+
+NEXT: Build 4 (Bench Read) per ACS-PLAN.md - starts on Justin's
+order; it also needs this unit identified (its interface) plus
+the bench rig.
+
+WATCHDOG PROTOCOL (Justin's order, 2026-12-26 06:37 HST; built and
+deployed same morning, backup dash.py.bak-20261226-watchdog-pre):
+- Session logger: snapshot rows are written only when the cycle read
+  real data, or the status changed. Frozen no-data cycles write at
+  most one row.
+- No-data kill: 60 seconds with zero successful reads -> the session
+  log writes a session_closed event (reason no_data_60s), closes the
+  file for good, the poller cuts the session and backs off 30 s
+  before its next connect attempt. A dead session can never write
+  all night again.
+- Hard caps backstop: 200,000 rows or 100 MB closes any session log
+  with a session_capped event, whatever the cause.
+- Scan side: the UDS sweep now stops a module's sweep after 48 DIDs
+  of pure silence in a row (a live module answers or refuses; silence
+  means the session died mid-scan). Broken sessions already aborted
+  scans via exception (proven 2026-12-26 06:27 HST).
+Cause on record: the wedged Optima session wrote 894,937 rows /
+1.92 GB of frozen spam overnight-style before it was caught; the
+file was deleted on both the tablet and Kelii at Justin's approval.
+Post-deploy check: Mazda session logging at ~0.4 rows/sec of real
+data. Live-fire proof of the kill = the next ignition-off, watched
+from this chat.
+
+DTC CLEAR (Justin's order, 2026-12-26 06:58 HST; built and deployed
+same morning, backups dash.py.bak-20261226-clear-pre and
+page.html.bak-20261226-clear-pre):
+- The tool that reads the deep codes can now clear them, per module,
+  from the Codes tab. Buttons appear for every module holding codes -
+  live functional codes, deep UDS codes from the last scan, or a
+  uds_refused entry. Two taps in the page: first tap arms ("Tap again
+  to clear - this erases the stored codes of <ROLE>"), second tap
+  fires. Nothing auto-clears, ever.
+- Backend (dash.py): POST /api/clear {"module": "768"} + GET
+  /api/clear state, mirroring the scan's pattern. The module must
+  parse as hex AND belong to the connected vehicle's module set;
+  refused while a scan or another clear runs, and with no adapter
+  session. run_clear takes the ELM session through the same
+  poller-park handshake as the scan (the poller now parks for
+  clear_state too) - never two drivers on the adapter.
+- Method per module: powertrain (7E8/7E9) J1979 Mode 04 (positive
+  0x44); every other module UDS ClearDiagnosticInformation
+  14FFFFFF (positive 0x54). On NRC 11/7E/7F or silence the clear
+  falls back: extended session 1003, one retry, re-read while still
+  in the session that worked, then back to default session 1001.
+  Every step is recorded in the result.
+- Proof shape: after any accepted clear the module's DTCs are
+  RE-READ on the spot (UDS 19 02 with the scan's exact decode, or
+  the functional read for powertrain) and whatever remains is shown
+  in the page and filed - a code that returns immediately is a hard
+  fault and is reported, not hidden.
+- Record: every attempt appends to vehicles/<VIN>/clears.jsonl and
+  writes a dtc_clear event into the live session log.
+- Verification run at deploy (car OFF at a gas stop, so no live
+  clear was attempted - the first clear is Justin's tap): both
+  files py_compile clean; service restarted and answering; GET
+  /api/data returns JSON (WAITING while the car is off - expected);
+  GET /api/clear returns the idle state; GET / returns 200 with the
+  clear-button code present; POST /api/clear with a non-hex module
+  and with unknown modules returned clean 400 errors and started
+  nothing. NOT yet verified live: an actual clear against a module
+  (needs ignition on and Justin's tap), including the SASM/RCM
+  extended-session fallback against their known NRC 0x11 fence.
+
+----------------------------------------------------------------
+2026-12-26 (later) - ONE-TAP WELD + NRC 0x78 PATIENCE (Justin's
+elevation order, 07:38 HST)
+
+FIX 1 - ONE-TAP WELD. The ACS Dashboard Termux:Widget shortcut now
+carries the whole entry in one tap, in order: (1) am start the
+bridge app (com.springtide.bridge/.LauncherActivity - no window by
+design, the launcher starts the service and finishes), (2) wait
+for TCP 127.0.0.1:35000 to accept, ~30 s worst case, then continue
+regardless, (3) the pre-existing steps unchanged (start dash.py if
+8765 is closed, open the page). The old shortcut already started
+the bridge but its wait loop could block ~2 minutes (30 x up-to-4 s)
+- tightened to 15 x ~2 s. Backup: ~/.shortcuts/ACS Dashboard.bak-
+20261226-weld-pre. No other Termux-side script launches the ACS
+dashboard (ACS OBD is the retired CLI; Cortana Dashboard and
+dash-race.sh are the Hermes dashboard, a different service).
+VERIFIED COLD, end to end, from the shortcut alone: bridge service
+stopped (am stopservice - Termux's am has no force-stop) and port
+35000 confirmed closed; one run of the shortcut -> exit 0 in 4.4 s,
+port 35000 OPEN; dashboard service, started from cold 8765 by the
+same shortcut minutes earlier, reconnected by itself and GET
+http://100.82.76.121:8765/api/data returned JSON status CONNECTED
+(Mazda JM1BL1V7XC1631431, live values, ignition off).
+
+FIX 2 - NRC 0x78 PATIENCE. A 7F .. 78 (responsePending) is now a
+WAIT, not a verdict. In obdlib.py, ElmSession.request gained
+pending_timeout/keepalive and _ride_pending: on a 78 payload it
+keeps reading for the module's final response, bounded by the
+timeout; another 78 just extends the wait; with keepalive set it
+sends TesterPresent 3E 80 (response suppressed) every ~2 s so an
+open extended session cannot time out mid-wait. In dash.py,
+_uds_clear_once opts into a 30 s ride (keepalive=True on the
+extended-session retry) and a 78 that survives the full wait is
+reported as 'module still busy after the full wait (NRC 78) -
+erase not confirmed', never as an instant error. The post-clear
+re-read stays mandatory. Backups: dash.py.bak-20261226-patience-pre,
+obdlib.py.bak-20261226-patience-pre; both files py_compile clean.
+VERIFIED against a scripted simulator (/root/elm327_sim78.py +
+/root/test_clear78.py, kept as the standing test pair) that answers
+14FFFFFF on the ABS door with 7F 14 78, 7F 14 78 again 1.2 s later,
+then 54: the real clear path (dash.clear_module_dtcs on 0x768)
+reported CLEARED in 4.4 s, detail 'module answered 0x54 - codes
+cleared', re-read [] (clean); a second ride with keepalive on
+collected payload 54 in 2.4 s. The old code returned 'NRC 78',
+cleared=False, instantly, on this exact wire sequence - the Mazda
+erase that actually completed on 2026-12-26 07:32 HST.
+Service left RUNNING (started by the welded shortcut) and
+CONNECTED to the Mazda.
+
+2026-12-26 VXDIAG IN DASHBOARD (Justins direction): PRESETS gains vxdiag = VXDIAG NANO USB bridge 127.0.0.1:35002; worker branches to vcx_link_loop (framed GetInfo hold, no ELM AT) showing status VCX LINK + unit identity; page picker gains the NANO option + autofill; j2534 page label escape fixed. Verified live: POST /api/config vxdiag accepted, /api/data = VCX LINK with VCX-NANO / VCXA.BIN identity. Dashboard left ON the vxdiag preset. Backups: dash.py.bak-20261226-vxdiag-post / page.html.bak-20261226-vxdiag-post (the pre-edit cp missed - ran outside proot; the edit is three anchored replacements, reversible). Car data via NANO still waits on the session build.
+
+2026-12-27 VCX READ-ONLY SCAN INTEGRATION (completed; Justin approved restart/scan):
+- Added /root/obd-dash/vcx_adapter.py as an ElmSession-compatible VCX
+  adapter. It uses the existing VCX GetInfo/licence/channel handshake,
+  then permits only J1979 read modes 01/02/03/06/07/09/0A and UDS 19 02 or
+  22 DID reads. UDS 10/14/27/2E/31/3E, J1979 04, and adapter ATZ are refused.
+- dash.py selects the VCX adapter for preset=vxdiag; scan recovery reopens
+  only the VCX channel, and DTC clearing is explicitly refused on this
+  backend. Existing ELM path is unchanged. VCX response filters use distinct
+  slot IDs for the known Mazda module response addresses.
+- Offline evidence: test_vcx_adapter.py 7/7 unittest cases passed;
+  py_compile passed for dash.py, vcx_adapter.py, test_vcx_adapter.py and
+  vcx_session.py; vcx_session.py self-test passed.
+- Live preflight via the adapter: VIN JM1BL1V7XC1631431, RPM 804.75,
+  speed 0 km/h, coolant 57 C; channel closed cleanly.
+- After the approved dashboard restart, the live dashboard reported
+  CONNECTED to VIN JM1BL1V7XC1631431 via vxdiag/127.0.0.1:35002. Full scan
+  started 2026-12-27 04:14:59 UTC and completed as
+  vehicles/JM1BL1V7XC1631431/scans/scan-20261227-042026.json (+ .txt twin).
+  Results: 6 modules; 45 PIDs read (44 decoded, 1 raw-only); 49 DIDs
+  answered, 1,487 refused, 27 UDS DTC entries (all on IPC/cluster).
+- The 0x3E knock probe is refused by the VCX allowlist before transmission;
+  no UDS 0x10 session-control or ECU clear/write request was sent.
+  POST /api/clear for module 768 returned HTTP 400, explicitly disabled,
+  and the clear state remained idle.
+- Sync pass completed at 2026-12-27 04:20:41 UTC. The local manifest records
+  both scan files; read-back on Kelii matched the tablet SHA-256 values:
+  JSON a82cf27b1e4d3e22c91c4550b5321bc0e26cc8a9bc03ffb6a10c08395128db39;
+  TXT def3c98c25f6e8b32626e9f2304ba6b996b19cb5e9c1da4ab436f180daffcd4b.
+- This is a diagnostic scan, not an ECU flash-memory backup or programming
+  operation. The dashboard remains running on the VXDIAG preset.
+

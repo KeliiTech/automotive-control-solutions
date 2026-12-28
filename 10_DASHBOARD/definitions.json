@@ -1,0 +1,90 @@
+{
+ "dids": {},
+ "note": "ACS definitions knowledge file (Build 2). PID/DID knowledge lives here as DATA. A decode enters as confirmed only with a verifiable source; otherwise the item stays unknown/open and its raw samples accumulate. Seeded from the Optima full scans of 2026-12-26.",
+ "pids": {
+  "01:13": {
+   "mode": "01",
+   "module": "7E8",
+   "name": "O2 sensors present",
+   "notes": "Standard J1979 bitfield PID, named in the decoder table; the scan keeps the raw byte (0x03 = Bank 1 sensors 1 and 2 present) instead of an expanded value. Not an unknown PID - no ticket.",
+   "pid": "13",
+   "samples": [
+    {
+     "raw": "03",
+     "scan": "scan-20261226-071118.json"
+    },
+    {
+     "raw": "03",
+     "scan": "scan-20261226-071648.json"
+    }
+   ],
+   "status": "named-bitfield-unexpanded"
+  },
+  "01:41": {
+   "mode": "01",
+   "module": "7E8",
+   "name": "Monitor status this drive cycle",
+   "notes": "Standard J1979 bitfield PID, named in the decoder table; the scan keeps the raw bytes instead of an expanded monitor-by-monitor value. Not an unknown PID - no ticket.",
+   "pid": "41",
+   "samples": [
+    {
+     "raw": "0027e5e5",
+     "scan": "scan-20261226-071118.json"
+    },
+    {
+     "raw": "0027e5e5",
+     "scan": "scan-20261226-071648.json"
+    }
+   ],
+   "status": "named-bitfield-unexpanded"
+  },
+  "01:9D": {
+   "mode": "01",
+   "module": "7E8",
+   "name": null,
+   "notes": "Beyond the SAE J1979 Mode 01 assignments - manufacturer-defined on Hyundai/Kia. No verified public decode found in the sources checked 2026-12-26 (J1979 PID tables; Hyundai/Kia extended-PID collections cover Modes 21/22, not Mode 01 9D). Raw is two 16-bit words that move together: (6,6) -> (7,7) -> (8,8) across the three scans of 2026-12-26 - a symmetric paired counter of some kind, identity unconfirmed. No decode guessed.",
+   "pid": "9D",
+   "samples": [
+    {
+     "raw": "00060006",
+     "scan": "scan-20261226-071118.json"
+    },
+    {
+     "raw": "00070007",
+     "scan": "scan-20261226-071648.json"
+    },
+    {
+     "scan": "scan-20261226-113442.json",
+     "raw": "00080008"
+    }
+   ],
+   "status": "unknown",
+   "ticket": "ticket-PID9D-20261226-113619.json"
+  },
+  "01:9E": {
+   "mode": "01",
+   "module": "7E8",
+   "name": null,
+   "notes": "Beyond the SAE J1979 Mode 01 assignments - manufacturer-defined on Hyundai/Kia. No verified public decode found in the sources checked 2026-12-26. Single byte: 0x2E (46) in the first two scans of 2026-12-26, 0x38 (56) in the third - a live value, not a constant. No decode guessed.",
+   "pid": "9E",
+   "samples": [
+    {
+     "raw": "002e",
+     "scan": "scan-20261226-071118.json"
+    },
+    {
+     "raw": "002e",
+     "scan": "scan-20261226-071648.json"
+    },
+    {
+     "scan": "scan-20261226-113442.json",
+     "raw": "0038"
+    }
+   ],
+   "status": "unknown",
+   "ticket": "ticket-PID9E-20261226-113619.json"
+  }
+ },
+ "updated": "2026-12-26T11:36:19",
+ "version": 1
+}

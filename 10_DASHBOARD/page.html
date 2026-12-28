@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACS OBD Dashboard</title>
+<style>
+  body { background:#0b0e13; color:#e8ecf1; font-family:system-ui, sans-serif;
+         margin:0; padding:14px; }
+  h1 { font-size:20px; margin:0 0 2px; font-weight:600; }
+  #vin { color:#8fa3bf; font-size:14px; margin-bottom:10px; word-break:break-all; }
+  #banner { border-radius:10px; padding:12px 16px; font-size:18px; font-weight:700;
+            margin-bottom:8px; display:flex; align-items:center; gap:10px; }
+  .ok   { background:#0f3d24; color:#4ade80; }
+  .wait { background:#3d2f0f; color:#facc15; }
+  .bad  { background:#3d0f16; color:#f87171; }
+  .dot { width:14px; height:14px; border-radius:50%; background:currentColor;
+         animation:pulse 1.2s ease-in-out infinite; flex:none; }
+  @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:.25; } }
+  .bar { display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+         color:#8fa3bf; font-size:14px; margin-bottom:6px; }
+  .bar button, .btn { background:#1f2937; color:#e8ecf1; border:1px solid #374151;
+        border-radius:8px; padding:6px 12px; font-size:14px; cursor:pointer; }
+  .btn.primary { background:#2563eb; border-color:#2563eb; color:#fff;
+        font-weight:700; padding:10px 18px; font-size:16px; }
+  #bridgeform { display:none; background:#151a23; border:1px solid #232b3a;
+        border-radius:12px; padding:14px; margin:8px 0; }
+  #bridgeform label { display:block; color:#8fa3bf; font-size:13px;
+        text-transform:uppercase; letter-spacing:.06em; margin:10px 0 4px; }
+  #bridgeform select, #bridgeform input { width:100%; box-sizing:border-box;
+        background:#0b0e13; color:#e8ecf1; border:1px solid #232b3a;
+        border-radius:8px; padding:10px; font-size:16px; }
+  #bridgeform .apply { margin-top:14px; width:100%; background:#2563eb; color:#fff;
+        border:0; border-radius:8px; padding:12px; font-size:17px; font-weight:700; }
+  body { padding-left:196px; }
+  #tabs { position:fixed; left:0; top:0; bottom:0; width:180px; z-index:40;
+        background:#0d1119; border-right:1px solid #232b3a;
+        display:flex; flex-direction:column; gap:6px; padding:12px 8px;
+        overflow-y:auto; box-sizing:border-box; margin:0; }
+  .tab { background:#151a23; color:#8fa3bf; border:1px solid #232b3a;
+        border-radius:10px; padding:12px; font-size:15px; cursor:pointer;
+        text-align:left; min-height:48px; width:100%; }
+  .tab.active { background:#2563eb; color:#fff; border-color:#2563eb; font-weight:700; }
+  .btn:disabled { opacity:.45; cursor:default; }
+  #scanstop { background:#7f1d1d; border-color:#991b1b; color:#fff;
+        font-weight:700; padding:10px 18px; font-size:16px; }
+  @media (max-width:640px) {
+    body { padding-left:118px; padding-right:8px; }
+    #tabs { width:110px; padding:8px 5px; }
+    .tab { font-size:13px; padding:10px 8px; }
+    .num { font-size:32px; }
+  }
+  .pane { display:none; }
+  .pane.active { display:block; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+          gap:12px; }
+  .card { background:#151a23; border:1px solid #232b3a; border-radius:12px;
+          padding:14px; cursor:pointer; }
+  .card:hover { border-color:#2563eb; }
+  .lab { color:#8fa3bf; font-size:13px; text-transform:uppercase;
+         letter-spacing:.06em; }
+  .num { font-size:40px; font-weight:700; line-height:1.1; }
+  .unit { font-size:16px; color:#8fa3bf; font-weight:400; }
+  .sub { color:#8fa3bf; font-size:13px; }
+  .panel { background:#151a23; border:1px solid #232b3a; border-radius:12px;
+           padding:14px; font-size:16px; margin-bottom:12px; }
+  .panel h3 { margin:0 0 8px; font-size:17px; }
+  .kv { color:#8fa3bf; } .kv b { color:#e8ecf1; font-weight:600; }
+  table.dt { border-collapse:collapse; width:100%; font-size:14px; }
+  table.dt td, table.dt th { border-bottom:1px solid #232b3a; padding:5px 8px;
+           text-align:left; vertical-align:top; }
+  table.dt th { color:#8fa3bf; font-weight:600; }
+  .mono { font-family:ui-monospace, monospace; font-size:12.5px;
+          white-space:pre-wrap; word-break:break-all; }
+  .sheet { position:fixed; top:0; right:0; height:100%; width:min(560px,94vw);
+        background:#10141c; border-left:1px solid #232b3a; z-index:50;
+        transform:translateX(105%); transition:transform .18s ease;
+        display:flex; flex-direction:column; }
+  .sheet.open { transform:none; }
+  .sheet header { display:flex; align-items:center; justify-content:space-between;
+        padding:14px 16px; border-bottom:1px solid #232b3a; }
+  .sheet header h2 { margin:0; font-size:18px; }
+  .sheet .body { padding:14px 16px; overflow-y:auto; flex:1; }
+  #scanlines { font-family:ui-monospace, monospace; font-size:13px;
+        line-height:1.5; white-space:pre-wrap; }
+  .code-card { background:#151a23; border:1px solid #232b3a; border-radius:12px;
+        padding:14px; margin-bottom:12px; }
+  .code-card h3 { margin:0 0 6px; font-size:19px; }
+  .code-card ul { margin:6px 0 6px 18px; padding:0; }
+  .busline { padding:6px 0; border-bottom:1px solid #1b2230; font-size:14px; }
+  .busline .t { color:#8fa3bf; font-size:12px; }
+  canvas.chart { width:100%; height:120px; background:#0b0e13;
+        border:1px solid #232b3a; border-radius:8px; }
+  canvas.bigchart { width:100%; height:220px; background:#0b0e13;
+        border:1px solid #232b3a; border-radius:8px; }
+  .check { display:flex; gap:8px; align-items:center; padding:5px 0; font-size:15px; }
+  .check input { width:20px; height:20px; }
+  #upd { color:#8fa3bf; margin-top:12px; font-size:13px; }
+  .gauge { position:relative; height:26px; background:#1f2937; border-radius:6px;
+        margin:10px 0 4px; }
+  .gauge .fill { position:absolute; left:0; top:0; bottom:0; background:#2563eb;
+        border-radius:6px; }
+  .gauge .mark { position:absolute; top:-4px; bottom:-4px; width:2px; background:#facc15; }
+  .gauge .cur { position:absolute; top:-6px; bottom:-6px; width:3px; background:#4ade80; }
+</style></head><body>
+<h1>ACS OBD Dashboard</h1>
+<div id="vin">VIN: —</div>
+<div id="banner" class="wait"><div class="dot"></div><span id="btext">WAITING FOR ADAPTER</span></div>
+<div class="bar">
+  <span id="bridgeinuse">Bridge: —</span>
+  <button id="bridgechange">Change</button>
+  <span id="loginf">Session log: —</span>
+  <button id="dl">Download session log</button>
+  <button id="scanbtn" class="btn primary">Scan Vehicle</button>
+</div>
+<div id="bridgeform">
+  <label for="preset">Bridge type</label>
+  <select id="preset">
+    <option value="included">Included bridge — Veepeak BLE (this tablet, port 35000)</option>
+    <option value="wifi">Wi-Fi ELM327 adapter</option>
+    <option value="j2534">Pass-thru — J2534 (via the Linux)</option>
+    <option value="vxdiag">VXDIAG NANO - USB bridge (this tablet, port 35002)</option>
+    <option value="custom">Custom bridge</option>
+  </select>
+  <label for="host">Host</label>
+  <input id="host" type="text" placeholder="127.0.0.1">
+  <label for="port">Port</label>
+  <input id="port" type="number" placeholder="35000">
+  <button class="apply" id="apply">Apply bridge &amp; reconnect</button>
+  <div id="setmsg" style="color:#4ade80; font-size:14px; margin-top:8px; min-height:18px;"></div>
+</div>
+<section style="margin:12px 0;overflow-wrap:anywhere"><strong>Firmware acquisition (read-only)</strong>
+  <div id="firmware-status" role="status">Unavailable</div>
+</section>
+<div id="tabs"></div>
+<div id="panes"></div>
+<div id="upd">page live · waiting for first data…</div>
+
+<div class="sheet" id="scanpanel">
+  <header><h2>Vehicle Scan</h2><button class="btn" id="scanclose">Close</button></header>
+  <div class="body">
+    <div style="display:flex; gap:10px; margin-bottom:10px;">
+      <button class="btn" id="scanstop" style="display:none;">Stop scan</button>
+    </div>
+    <div id="scanmeta" class="sub" style="margin-bottom:10px;">—</div>
+    <div id="scanlines"></div>
+  </div>
+</div>
+
+<div class="sheet" id="detail">
+  <header><h2 id="dtitle">—</h2><button class="btn" id="dclose">Close</button></header>
+  <div class="body">
+    <div class="num" id="dnow">—</div>
+    <canvas class="bigchart" id="dchart" width="520" height="220"></canvas>
+    <div id="dstats" style="margin-top:12px;"></div>
+    <div id="dbehav" style="margin-top:12px;"></div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const CATS = ["Engine","Fuel Trim","Temperatures","Pressures","Speed & Load",
+              "Ignition & Timing","Emissions & O2","Electrical","Other"];
+let DATA = null, LASTSCAN = null, activeTab = 'live', detailKey = null;
+let scanSeen = 0, cfgLoaded = false;
+
+function fmt(v){ if(v==null) return '—'; if(typeof v==='number')
+  return Number.isInteger(v)? String(v) : String(Math.round(v*100)/100);
+  return String(v); }
+function slug(s){ return s.toLowerCase().replace(/[^a-z0-9]+/g,'-'); }
+function f2c(c){ return c==null? null : Math.round(c*9/5+32); }
+
+function buildTabs(){
+  const tabs = [{id:'live', label:'Live Data'}, {id:'graphs', label:'Graphs'}];
+  const sup = Object.values(DATA.supported || {});
+  const cats = CATS.filter(c => sup.some(p => p.category === c));
+  cats.forEach(c => tabs.push({id:'cat-'+slug(c), label:c, cat:c}));
+  Object.entries(DATA.modules || {}).forEach(([src, m]) =>
+    tabs.push({id:'mod-'+src, label:(m.role || src), mod:src}));
+  tabs.push({id:'codes', label:'Codes'});
+  tabs.push({id:'bus', label:'Bus Activity'});
+  tabs.push({id:'vehicles', label:'Vehicles'});
+  tabs.push({id:'options', label:'Options'});
+  const bar = $('tabs'); bar.innerHTML = '';
+  const panes = $('panes'); panes.innerHTML = '';
+  tabs.forEach(t => {
+    const b = document.createElement('button');
+    b.className = 'tab' + (t.id === activeTab ? ' active' : '');
+    b.textContent = t.label; b.dataset.tab = t.id;
+    b.onclick = () => activate(t.id);
+    bar.appendChild(b);
+    const p = document.createElement('div');
+    p.className = 'pane' + (t.id === activeTab ? ' active' : '');
+    p.id = 'pane-' + t.id;
+    panes.appendChild(p);
+  });
+  if (!tabs.some(t => t.id === activeTab)) activeTab = 'live';
+}
+
+function activate(id){
+  activeTab = id;
+  document.querySelectorAll('.tab').forEach(b =>
+    b.classList.toggle('active', b.dataset.tab === id));
+  document.querySelectorAll('.pane').forEach(p =>
+    p.classList.toggle('active', p.id === 'pane-' + id));
+  if (id === 'graphs') drawGraphs();
+  if (id === 'bus') tickBus();
+  if (id === 'vehicles') tickVehicles();
+}
+
+function tileHTML(p, val){
+  let sub = '';
+  if (p.key === 'coolant_c' && val != null) sub = f2c(val) + ' °F';
+  if (p.key === 'speed_kmh' && val != null)
+    sub = Math.round(val * 0.621371) + ' mph';
+  return '<div class="lab">' + p.name + '</div>' +
+    '<div class="num">' + fmt(val) + '<span class="unit"> ' + p.unit +
+    '</span></div>' + (sub ? '<div class="sub">' + sub + '</div>' : '');
+}
+
+function renderTiles(paneId, pids){
+  const pane = $(paneId); if (!pane) return;
+  let html = '<div class="grid">';
+  pids.forEach(p => {
+    html += '<div class="card" data-key="' + p.key + '">' +
+      tileHTML(p, (DATA.values || {})[p.key]) + '</div>';
+  });
+  pane.innerHTML = html + '</div>';
+  pane.querySelectorAll('.card').forEach(c =>
+    c.onclick = () => openDetail(c.dataset.key));
+}
+
+function render(){
+  if (!DATA) return;
+  $('vin').textContent = 'VIN: ' + (DATA.vin || '—') +
+    (DATA.log && DATA.log.vin ? '' : '');
+  const b = $('banner'), bt = $('btext');
+  if (DATA.status === 'CONNECTED') { b.className='ok'; bt.textContent='CONNECTED — LIVE DATA'; }
+  else if (DATA.status === 'NO DATA') { b.className='bad'; bt.textContent='NO DATA — ' + DATA.detail; }
+  else { b.className='wait'; bt.textContent='WAITING — ' + DATA.detail; }
+  if (DATA.bridge) {
+    $('bridgeinuse').textContent = 'Bridge: ' + DATA.bridge.label +
+      ' · ' + DATA.bridge.host + ':' + DATA.bridge.port;
+    if (!cfgLoaded) {
+      $('preset').value = DATA.bridge.preset || 'included';
+      $('host').value = DATA.bridge.host || '';
+      $('port').value = DATA.bridge.port || 35000;
+      cfgLoaded = true;
+    }
+  }
+  if (DATA.log) $('loginf').textContent = 'Session log: ' +
+    (DATA.log.file || '—') + ' · ' + DATA.log.lines + ' lines';
+  $('scanbtn').textContent = DATA.scan && DATA.scan.running
+    ? 'Scanning…' : 'Scan Vehicle';
+  const sup = Object.values(DATA.supported || {});
+  const disp = new Set(DATA.display || []);
+  renderTiles('pane-live', sup.filter(p => disp.has(p.key)));
+  CATS.forEach(c => renderTiles('pane-cat-' + slug(c),
+    sup.filter(p => p.category === c)));
+  renderModules(); renderCodes(); renderOptions();
+  const ago = DATA.last_update ? Math.round(Date.now()/1000 - DATA.last_update) : null;
+  $('upd').textContent = 'page live · last data ' +
+    (ago == null ? 'never' : ago + 's ago') +
+    ' · logging everything the car supports, showing your picks';
+}
+
+function moduleScan(src){
+  if (!LASTSCAN || !LASTSCAN.modules) return null;
+  return LASTSCAN.modules[src] || null;
+}
+
+function renderModules(){
+  Object.entries(DATA.modules || {}).forEach(([src, m]) => {
+    const pane = $('pane-mod-' + src); if (!pane) return;
+    const ms = moduleScan(src);
+    const dt = (DATA.dtcs || {})[src] || {};
+    let h = '<div class="panel"><h3>' + (m.role || src) + ' · ' + src +
+      '</h3><div class="kv">';
+    h += 'ECU name: <b>' + (m.ecu_name || '—') + '</b><br>';
+    h += 'Calibration ID: <b>' + ((m.cal_ids || []).join(', ') || '—') + '</b><br>';
+    h += 'CVN: <b>' + ((m.cvns || []).join(', ') || '—') + '</b><br>';
+    h += 'Supported live readings: <b>' + (m.supported_count ?? '—') + '</b><br>';
+    h += 'Codes — stored: <b>' + ((dt.stored || []).join(', ') || 'none') +
+      '</b> · pending: <b>' + ((dt.pending || []).join(', ') || 'none') +
+      '</b> · permanent: <b>' + ((dt.permanent || []).join(', ') || 'none') +
+      '</b></div></div>';
+    if (ms) {
+      h += '<div class="panel"><h3>Identification sweep (UDS)</h3>';
+      const dids = Object.entries(ms.dids || {});
+      if (dids.length) {
+        h += '<table class="dt"><tr><th>DID</th><th>What</th><th>Value</th></tr>';
+        dids.forEach(([did, e]) => {
+          h += '<tr><td>' + did + '</td><td>' + (e.name || '') +
+            '</td><td class="mono">' + (e.ascii || e.raw || '') +
+            '</td></tr>';
+        });
+        h += '</table>';
+      } else h += '<div class="kv">No DIDs answered in default session.</div>';
+      const ref = Object.entries(ms.did_refusals || {});
+      if (ref.length) h += '<div class="kv" style="margin-top:8px;">Refusals: ' +
+        ref.map(([k, v]) => k + ' × ' + v).join(' · ') + '</div>';
+      h += '</div>';
+      h += '<div class="panel"><h3>The fence on this module</h3><div class="kv">' +
+        'Answers ' + (ms.supported || []).length +
+        ' standard live readings; every other standard PID does not answer here. ' +
+        'Mode 06 monitor records: ' +
+        ((ms.mode06 && ms.mode06.records) ? ms.mode06.records.length : 0) +
+        '. Freeze frame: ' +
+        (ms.freeze_frame && ms.freeze_frame.dtc
+          ? 'stored for ' + ms.freeze_frame.dtc : 'none stored') +
+        '.</div></div>';
+    } else {
+      h += '<div class="panel"><div class="kv">Run <b>Scan Vehicle</b> to ' +
+        'build this module\'s full record — identity sweep, monitor ' +
+        'results, freeze frame, and its fence map.</div></div>';
+    }
+    pane.innerHTML = h;
+  });
+}
+
+const CLEARUI = {};
+function clearTap(src){
+  const ui = CLEARUI[src] || (CLEARUI[src] = {});
+  if (ui.running) return;
+  if (!ui.armed) {
+    ui.armed = true; ui.armedAt = Date.now();
+    renderCodes();
+    return;
+  }
+  ui.armed = false; ui.running = true; ui.lines = ['Clear requested...'];
+  renderCodes();
+  fetch('/api/clear', {method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({module: src})})
+    .then(r => r.json())
+    .then(d => {
+      if (!d.ok) {
+        ui.running = false; ui.lines = ['Error: ' + d.error];
+        renderCodes(); return;
+      }
+      pollClear(src);
+    })
+    .catch(e => {
+      ui.running = false; ui.lines = ['Error: service unreachable'];
+      renderCodes();
+    });
+}
+function pollClear(src){
+  const ui = CLEARUI[src] || (CLEARUI[src] = {});
+  fetch('/api/clear', {cache:'no-store'})
+    .then(r => r.json())
+    .then(d => {
+      ui.lines = (d.lines || []).slice();
+      if (d.done && d.result) {
+        const rr = d.result.reread;
+        if (d.result.cleared && Array.isArray(rr))
+          ui.lines.push(rr.length
+            ? 'Re-read result: ' + rr.length + ' code(s) remain: ' +
+              rr.map(c => typeof c === 'object' ? c.code : c).join(', ')
+            : 'Re-read result: module clean, nothing remains.');
+        else if (d.result.cleared && d.result.reread_refusal)
+          ui.lines.push('Re-read result: refused (' +
+            d.result.reread_refusal + ') - rescan to confirm.');
+      }
+      if (d.running) setTimeout(() => pollClear(src), 1200);
+      else ui.running = false;
+      renderCodes();
+    })
+    .catch(e => setTimeout(() => pollClear(src), 2000));
+}
+
+function renderCodes(){
+  const pane = $('pane-codes'); if (!pane) return;
+  const lib = DATA.library || {};
+  let h = '', any = false;
+  // Per-module clear controls (Justin's order, 2026-12-26): every
+  // module holding codes - live, or deep codes from the last scan -
+  // gets its own two-tap clear button. UI state lives in CLEARUI so
+  // the 2-second re-render cannot eat an armed button.
+  const clearSrcs = {};
+  Object.entries(DATA.dtcs || {}).forEach(([src, grp]) => {
+    if (['stored','pending','permanent'].some(k => (grp[k] || []).length))
+      clearSrcs[src] = true;
+  });
+  if (LASTSCAN && LASTSCAN.modules) {
+    Object.entries(LASTSCAN.modules).forEach(([src, ms]) => {
+      const d = ms.dtcs || {};
+      if ((d.uds || []).length || d.uds_refused ||
+          ['stored','pending','permanent'].some(k => (d[k] || []).length))
+        clearSrcs[src] = true;
+    });
+  }
+  Object.keys(clearSrcs).sort().forEach(src => {
+    any = true;
+    const role = (DATA.modules && DATA.modules[src] &&
+                  DATA.modules[src].role) ||
+      ((LASTSCAN.modules[src] || {}).role) || ('Module ' + src);
+    const ui = CLEARUI[src] || {};
+    if (ui.armed && Date.now() - ui.armedAt > 10000) ui.armed = false;
+    const sm = LASTSCAN && LASTSCAN.modules ? LASTSCAN.modules[src] : null;
+    const uds = (sm && sm.dtcs && sm.dtcs.uds) || [];
+    const refused = sm && sm.dtcs ? sm.dtcs.uds_refused : null;
+    h += '<div class="panel"><h3>' + role + ' <span class="sub">' + src +
+      '</span></h3>';
+    if (uds.length) h += '<div class="kv">Deep codes on file: ' +
+      uds.map(c => c.code + ' <span class="sub">(status ' + c.status +
+        ')</span>').join(' - ') + '</div>';
+    if (refused) h += '<div class="kv">Deep code read refused on the ' +
+      'last scan (' + refused + ') - if this module fences the clear ' +
+      'too, an extended session is tried automatically.</div>';
+    h += '<button class="btn" data-clear="' + src + '"' +
+      (ui.running ? ' disabled' : '') + '>' +
+      (ui.running ? 'Clearing...' :
+        ui.armed ? 'Tap again to clear - this erases the stored codes of ' +
+          role
+        : 'Clear codes - ' + role) + '</button>';
+    if ((ui.lines || []).length)
+      h += '<div class="kv" style="margin-top:8px;">' +
+        ui.lines.join('<br>') + '</div>';
+    h += '</div>';
+  });
+
+  Object.entries(DATA.dtcs || {}).forEach(([src, grp]) => {
+    ['stored','pending','permanent'].forEach(kind => {
+      (grp[kind] || []).forEach(code => {
+        any = true;
+        const e = lib[code];
+        h += '<div class="code-card"><h3>' + code + ' <span class="sub">' +
+          src + ' · ' + kind + '</span></h3>';
+        if (e) {
+          h += '<div>' + e.title + '</div><div class="sub">' + e.meaning +
+            '</div>';
+          if (e.causes && e.causes.length) h += '<div style="margin-top:8px;">' +
+            'Likely causes:</div><ul>' +
+            e.causes.map(c => '<li>' + c + '</li>').join('') + '</ul>';
+          if (e.checks && e.checks.length) h += '<div>Checks:</div><ul>' +
+            e.checks.map(c => '<li>' + c + '</li>').join('') + '</ul>';
+          h += '<div class="sub">' + (e.source || '') + '</div>';
+        } else {
+          h += '<div class="sub">Not in the local library yet — research ' +
+            'it and the definition files into this car\'s record.</div>';
+        }
+        h += '<button class="btn" style="margin-top:10px;" data-code="' +
+          code + '">Research this code</button></div>';
+      });
+    });
+  });
+  pane.innerHTML = any ? h :
+    '<div class="panel">No fault codes reported by any module right now.</div>';
+  pane.querySelectorAll('button[data-clear]').forEach(btn =>
+    btn.onclick = () => clearTap(btn.dataset.clear));
+  pane.querySelectorAll('button[data-code]').forEach(btn =>
+    btn.onclick = async () => {
+      btn.textContent = 'Filing ticket…';
+      try {
+        const r = await fetch('/api/research', {method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({code: btn.dataset.code})});
+        const d = await r.json();
+        if (d.ok) {
+          btn.textContent = 'Ticket filed: ' + d.ticket;
+          window.open(d.search_url, '_blank');
+        } else btn.textContent = 'Error: ' + d.error;
+      } catch(e) { btn.textContent = 'Error: service unreachable'; }
+    });
+}
+
+function renderOptions(){
+  const pane = $('pane-options'); if (!pane || pane.dataset.built) return;
+  pane.dataset.built = '1';
+  const sup = Object.values(DATA.supported || {});
+  const disp = new Set(DATA.display || []);
+  let h = '<div class="panel"><h3>Live Data — choose what you see</h3>' +
+    '<div class="sub">The session log records EVERYTHING this car ' +
+    'supports, no matter what is picked here. This screen only chooses ' +
+    'what the Live Data tab shows.</div>';
+  CATS.forEach(c => {
+    const ps = sup.filter(p => p.category === c);
+    if (!ps.length) return;
+    h += '<h4 style="margin:14px 0 4px;">' + c + '</h4>';
+    ps.forEach(p => {
+      h += '<label class="check"><input type="checkbox" value="' + p.key +
+        '"' + (disp.has(p.key) ? ' checked' : '') + '> ' + p.name +
+        (p.unit ? ' (' + p.unit + ')' : '') + '</label>';
+    });
+  });
+  h += '<button class="btn primary" id="saveprefs" style="margin-top:14px;">' +
+    'Save choices</button><div id="prefmsg" class="sub" style="margin-top:8px;"></div></div>';
+  pane.innerHTML = h;
+  $('saveprefs').onclick = async () => {
+    const keys = Array.from(pane.querySelectorAll('input:checked'))
+      .map(i => i.value);
+    if (!keys.length) { $('prefmsg').textContent = 'Pick at least one.'; return; }
+    try {
+      const r = await fetch('/api/prefs', {method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({display: keys})});
+      const d = await r.json();
+      $('prefmsg').textContent = d.ok
+        ? 'Saved for this vehicle.' : ('Error: ' + d.error);
+    } catch(e) { $('prefmsg').textContent = 'Error: service unreachable'; }
+  };
+}
+async function fetchHistory(keys){
+  try {
+    const r = await fetch('/api/history?keys=' + keys.join(','),
+      {cache:'no-store'});
+    return await r.json();
+  } catch(e) { return {}; }
+}
+
+function drawChart(cv, series, color){
+  const ctx = cv.getContext('2d');
+  const W = cv.width = cv.clientWidth * 2, H = cv.height = cv.clientHeight * 2;
+  ctx.clearRect(0, 0, W, H);
+  if (!series || series.length < 2) {
+    ctx.fillStyle = '#8fa3bf'; ctx.font = '26px system-ui';
+    ctx.fillText('not enough data yet', 20, 44); return;
+  }
+  const vals = series.map(p => p[1]);
+  let mn = Math.min(...vals), mx = Math.max(...vals);
+  if (mx - mn < 1e-9) { mx += 0.5; mn -= 0.5; }
+  const pad = (mx - mn) * 0.12; mx += pad; mn -= pad;
+  const t0 = series[0][0], t1 = series[series.length - 1][0];
+  ctx.strokeStyle = '#232b3a'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(0, H/2); ctx.lineTo(W, H/2); ctx.stroke();
+  ctx.strokeStyle = color || '#4ade80'; ctx.lineWidth = 3;
+  ctx.beginPath();
+  series.forEach((p, i) => {
+    const x = (p[0] - t0) / Math.max(1, t1 - t0) * (W - 8) + 4;
+    const y = H - (p[1] - mn) / (mx - mn) * (H - 16) - 8;
+    i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+  });
+  ctx.stroke();
+  ctx.fillStyle = '#8fa3bf'; ctx.font = '24px system-ui';
+  ctx.fillText(fmt(mx - pad), 10, 30);
+  ctx.fillText(fmt(mn + pad), 10, H - 12);
+}
+
+async function drawGraphs(){
+  const pane = $('pane-graphs'); if (!pane || !DATA) return;
+  const sup = Object.values(DATA.supported || {});
+  const disp = new Set(DATA.display || []);
+  const ps = sup.filter(p => disp.has(p.key));
+  const hist = await fetchHistory(ps.map(p => p.key));
+  let h = '';
+  ps.forEach(p => {
+    h += '<div class="panel"><div class="lab">' + p.name + ' (' + p.unit +
+      ')</div><canvas class="chart" id="g-' + p.key + '"></canvas></div>';
+  });
+  pane.innerHTML = h || '<div class="panel">No readings chosen yet — ' +
+    'pick some in Options.</div>';
+  ps.forEach(p => {
+    const cv = $('g-' + p.key);
+    if (cv) drawChart(cv, hist[p.key]);
+  });
+}
+
+function stats(series){
+  const vals = series.map(p => p[1]);
+  const sum = vals.reduce((a, b) => a + b, 0);
+  return {n: vals.length, min: Math.min(...vals), max: Math.max(...vals),
+          avg: sum / vals.length,
+          first: series[0], last: series[series.length - 1]};
+}
+
+function mmss(sec){ sec = Math.round(sec);
+  return Math.floor(sec/60) + ':' + String(sec % 60).padStart(2, '0'); }
+
+async function openDetail(key){
+  detailKey = key;
+  const p = Object.values(DATA.supported || {}).find(x => x.key === key);
+  if (!p) return;
+  $('detail').classList.add('open');
+  $('dtitle').textContent = p.name;
+  const hist = await fetchHistory([key]);
+  const series = hist[key] || [];
+  const cur = (DATA.values || {})[key];
+  $('dnow').innerHTML = fmt(cur) + '<span class="unit"> ' + p.unit + '</span>';
+  drawChart($('dchart'), series, '#60a5fa');
+  if (series.length < 2) {
+    $('dstats').innerHTML = '<div class="kv">Not enough samples yet.</div>';
+    $('dbehav').innerHTML = ''; return;
+  }
+  const st = stats(series);
+  $('dstats').innerHTML = '<div class="kv">Session: <b>' + st.n +
+    '</b> samples · min <b>' + fmt(st.min) + '</b> · max <b>' + fmt(st.max) +
+    '</b> · average <b>' + fmt(st.avg) + '</b> ' + p.unit + '</div>';
+  let b = '';
+  if (key === 'coolant_c') {
+    const warm = series.find(s => s[1] >= 80);
+    const peak = series.reduce((a, s) => s[1] > a[1] ? s : a, series[0]);
+    b += '<div class="kv">Heat-up: <b>' + (warm
+      ? mmss(warm[0] - st.first[0]) + ' to reach 80 °C'
+      : 'has not reached 80 °C this session') + '</b><br>';
+    b += 'Peak: <b>' + fmt(peak[1]) + ' °C</b> at ' +
+      new Date(peak[0] * 1000).toLocaleTimeString() + '<br>';
+    if (st.last[1] < peak[1] - 3)
+      b += 'Cool-down: <b>' + mmss(st.last[0] - peak[0]) +
+        '</b> from peak to now (' + fmt(st.last[1]) + ' °C)</div>';
+    else b += 'Still at working temperature — no cool-down yet.</div>';
+  } else if (key === 'throttle_pct') {
+    const open = series.filter(s => s[1] >= 95).length / series.length * 100;
+    const shut = series.filter(s => s[1] <= 2).length / series.length * 100;
+    b = '<div class="kv">Sits wide open (≥95%): <b>' + fmt(open) +
+      '%</b> of the time<br>Sits shut (≤2%): <b>' + fmt(shut) +
+      '%</b> of the time<br>' +
+      (open > 50 ? '<b>Looks stuck open.</b>'
+        : shut > 90 ? '<b>Looks stuck shut / never opened.</b>'
+        : 'Moves through its range — no stuck reading.') + '</div>';
+  } else if ((p.unit || '') === 'kPa') {
+    const rng = Math.max(1, st.max - st.min);
+    const pct = x => ((x - st.min) / rng * 100).toFixed(1);
+    b = '<div class="kv">Pressure across this session (min ' + fmt(st.min) +
+      ' → max ' + fmt(st.max) + ' kPa):</div>' +
+      '<div class="gauge"><div class="fill" style="width:' +
+      pct(st.last[1]) + '%"></div>' +
+      '<div class="mark" style="left:' + pct(st.avg) + '%"></div>' +
+      '<div class="cur" style="left:' + pct(st.last[1]) + '%"></div></div>' +
+      '<div class="sub">green = now · yellow = session average</div>';
+  } else if (key === 'rpm') {
+    const tail = series.slice(-30).map(s => s[1]);
+    const spread = Math.max(...tail) - Math.min(...tail);
+    b = '<div class="kv">Last 30 samples spread: <b>' + fmt(spread) +
+      ' rpm</b> — ' + (spread < 60 ? 'steady' : spread < 150
+        ? 'slight hunt' : 'hunting / unstable') + '.</div>';
+  }
+  $('dbehav').innerHTML = b;
+}
+
+let busMode = 'plain';
+async function tickBus(){
+  const pane = $('pane-bus'); if (!pane || activeTab !== 'bus') return;
+  try {
+    const r = await fetch('/api/bus', {cache:'no-store'});
+    const d = await r.json();
+    let h = '<div class="bar"><span>Feed shows our own session traffic — ' +
+      'the adapter only sees conversations we start, never the car\'s ' +
+      'own chatter.</span>' +
+      '<button class="btn" id="busmode">' +
+      (busMode === 'plain' ? 'Show raw frames' : 'Show plain') +
+      '</button></div>';
+    d.entries.slice().reverse().forEach(e => {
+      h += '<div class="busline"><span class="t">' + e.ts + '</span> ';
+      if (busMode === 'plain') {
+        h += '<b>' + e.label + '</b> — ' + (e.summaries.join('; ') || '—');
+      } else {
+        h += '<span class="mono">TX ' + e.tx + '\nRX ' +
+          (e.raw || '').replace(/\n/g, ' · ') + '</span>';
+      }
+      h += '</div>';
+    });
+    pane.innerHTML = h;
+    $('busmode').onclick = () => { busMode =
+      busMode === 'plain' ? 'raw' : 'plain'; tickBus(); };
+  } catch(e) { /* next tick retries */ }
+}
+
+async function tickVehicles(){
+  const pane = $('pane-vehicles'); if (!pane) return;
+  try {
+    const r = await fetch('/api/vehicles', {cache:'no-store'});
+    const d = await r.json();
+    if (!d.vehicles.length) {
+      pane.innerHTML = '<div class="panel">No vehicle files yet.</div>';
+      return;
+    }
+    pane.innerHTML = d.vehicles.map(v => {
+      const p = v.profile || {};
+      const car = [p.year, p.make, p.model].filter(Boolean).join(' ') || v.vin;
+      return '<div class="panel"><h3>' + car +
+        (v.vin === d.current ? ' · <span style="color:#4ade80;">connected now</span>' : '') +
+        '</h3><div class="kv">VIN: <b>' + v.vin + '</b><br>' +
+        'First seen: <b>' + (p.first_seen || '—') + '</b> · Last seen: <b>' +
+        (p.last_seen || '—') + '</b><br>Scans on file: <b>' + v.scans +
+        '</b> · Sessions: <b>' + v.sessions + '</b> · Research items: <b>' +
+        v.research + '</b></div>' +
+        '<div class="kv" id="hist-' + v.vin + '">Loading history…</div></div>';
+    }).join('');
+    d.vehicles.forEach(async v => {
+      const el = document.getElementById('hist-' + v.vin);
+      if (!el) return;
+      try {
+        const r2 = await fetch('/api/car-history?vin=' + v.vin,
+                               {cache:'no-store'});
+        const h = await r2.json();
+        let hh = '<br><b>History</b><br>';
+        const SY = h.sync || {};
+        const badge = key => {
+          const s = SY[key];
+          if (!s) return '';
+          return s.sent
+            ? ' <span style="color:#4ade80;">· sent home</span>'
+            : ' <span style="color:#fbbf24;">· on tablet</span>';
+        };
+        const fl = (f, label) => ' <a href="/api/file?vin=' + v.vin +
+          '&path=' + encodeURIComponent(f) + '">' + label + '</a>';
+        const evFile = e => {
+          if (!e.file) return '';
+          let h = fl(e.file, 'open file') + badge(e.file);
+          if (e.file.endsWith('.json'))
+            h += fl(e.file.replace(/\.json$/,
+                    e.type === 'scan' ? '.txt' : '.md'),
+                    e.type === 'scan' ? 'text version'
+                                      : 'readable version');
+          return h;
+        };
+        (h.events || []).forEach(e => {
+          if (e.type === 'scan')
+            hh += 'Scan ' + (e.ts || '') + ': <b>' +
+                  (e.conclusion || '') + '</b>' + evFile(e) + '<br>';
+          else if (e.type === 'correction')
+            hh += '<b>Correction:</b> ' + (e.text || '') + '<br>';
+          else if (e.type === 'research')
+            hh += 'Research ' + (e.code || '') + ': <b>' +
+                  (e.conclusion || '') + '</b>' + evFile(e) + '<br>';
+        });
+        (h.research || []).forEach(x => {
+          hh += 'On file: ' + (x.code || '') + ' — ' +
+                (x.title || '') + '<br>';
+          if (x.file)
+            hh += fl('research/' + x.file, 'open file') +
+                  badge('research/' + x.file) +
+                  fl('research/' + x.file.replace(/\.json$/, '.md'),
+                     'readable version') + '<br>';
+          (x.notes || []).forEach(n => { hh += '· ' + n + '<br>'; });
+        });
+        const F = h.files || {};
+        const fsec = (label, sub, names) => {
+          if (!names || !names.length) return;
+          hh += '<b>' + label + '</b><br>';
+          names.forEach(n => { hh += fl(sub + '/' + n, n) +
+            badge(sub + '/' + n) + '<br>'; });
+        };
+        fsec('Scan files', 'scans', F.scans);
+        fsec('Research files', 'research', F.research);
+        fsec('Session logs', 'sessions', F.sessions);
+        el.innerHTML = hh;
+      } catch(e) { el.textContent = ''; }
+    });
+  } catch(e) { /* retry next activation */ }
+}
+
+// --- scan panel ------------------------------------------------------------
+async function tickScan(){
+  try {
+    const r = await fetch('/api/scan', {cache:'no-store'});
+    const s = await r.json();
+    const lines = s.lines || [];
+    if (lines.length !== scanSeen) {
+      $('scanlines').textContent = lines.join('\n');
+      scanSeen = lines.length;
+      const body = $('scanpanel').querySelector('.body');
+      body.scrollTop = body.scrollHeight;
+    }
+    const sb = $('scanstop');
+    if (sb) sb.style.display = s.running ? '' : 'none';
+    $('scanmeta').textContent = s.running
+      ? 'Scanning… ' + (s.step || '')
+      : (s.done ? ('Done. ' + (s.file ? 'Saved ' + s.file + '. ' : '') +
+          JSON.stringify(s.counts || {})) : 'Ready.');
+    if (s.running) setTimeout(tickScan, 1000);
+  } catch(e) { setTimeout(tickScan, 1500); }
+}
+
+$('scanbtn').onclick = async () => {
+  $('scanpanel').classList.add('open');
+  scanSeen = 0; $('scanlines').textContent = '';
+  if (!(DATA && DATA.scan && DATA.scan.running)) {
+    try {
+      const r = await fetch('/api/scan/start', {method:'POST',
+        headers:{'Content-Type':'application/json'}, body:'{}'});
+      const d = await r.json();
+      if (!d.ok) $('scanmeta').textContent = 'Cannot start: ' + d.error;
+    } catch(e) { $('scanmeta').textContent = 'Cannot start: unreachable'; }
+  }
+  tickScan();
+};
+$('scanclose').onclick = () => $('scanpanel').classList.remove('open');
+$('scanstop').onclick = async () => {
+  $('scanstop').disabled = true;
+  $('scanmeta').textContent =
+    'Stopping — finishing the current read, then saving.';
+  try {
+    await fetch('/api/scan/stop', {method:'POST',
+      headers:{'Content-Type':'application/json'}, body:'{}'});
+  } catch(e) { /* tickScan will show the outcome */ }
+  setTimeout(() => { $('scanstop').disabled = false; }, 3000);
+  tickScan();
+};
+$('dclose').onclick = () => $('detail').classList.remove('open');
+$('dl').onclick = () => { window.location = '/api/log'; };
+$('bridgechange').onclick = () => {
+  const f = $('bridgeform');
+  f.style.display = f.style.display === 'block' ? 'none' : 'block';
+};
+$('preset').addEventListener('change', e => {
+  if (e.target.value === 'included') {
+    $('host').value = '127.0.0.1'; $('port').value = 35000;
+  } else if (e.target.value === 'wifi') { $('port').value = 35000; } else if (e.target.value === 'j2534') {
+    $('host').value = '100.103.60.15'; $('port').value = 35001;
+  } else if (e.target.value === 'vxdiag') {
+    $('host').value = '127.0.0.1'; $('port').value = 35002;
+  }
+});
+$('apply').onclick = async () => {
+  const body = {preset: $('preset').value, host: $('host').value.trim(),
+                port: parseInt($('port').value, 10)};
+  const msg = $('setmsg');
+  try {
+    const r = await fetch('/api/config', {method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify(body)});
+    const d = await r.json();
+    msg.textContent = d.ok ? ('Saved — reconnecting via ' + d.bridge.label)
+      : ('Error: ' + d.error);
+    cfgLoaded = false;
+  } catch(e) { msg.textContent = 'Error: dashboard service unreachable'; }
+};
+
+async function tick(){
+  try {
+    const r = await fetch('/api/data', {cache:'no-store'});
+    const fresh = await r.json();
+    const structure = JSON.stringify([Object.keys(fresh.supported || {}),
+      Object.keys(fresh.modules || {}), fresh.vin]);
+    const oldStructure = DATA ? JSON.stringify(
+      [Object.keys(DATA.supported || {}), Object.keys(DATA.modules || {}),
+       DATA.vin]) : null;
+    DATA = fresh;
+    if (structure !== oldStructure) { buildTabs(); renderOptionsReset(); }
+    render();
+    if (activeTab === 'bus') tickBus();
+    if (activeTab === 'graphs' && Math.random() < 0.4) drawGraphs();
+  } catch(e) {
+    $('upd').textContent = 'page live · dashboard service unreachable, retrying…';
+  }
+}
+function renderOptionsReset(){
+  const p = $('pane-options');
+  if (p) delete p.dataset.built;
+}
+async function tickLastScan(){
+  try {
+    const r = await fetch('/api/lastscan', {cache:'no-store'});
+    const d = await r.json();
+    if (d && d.scan) LASTSCAN = d.scan;
+  } catch(e) { /* none yet */ }
+}
+tick(); tickLastScan();
+async function tickFirmware() {
+  const panel = document.getElementById('firmware-status');
+  try {
+    const response = await fetch('/api/firmware/status', {cache:'no-store', signal:AbortSignal.timeout(4000)});
+    if (!response.ok) throw Error();
+    const s = await response.json();
+    const parts = [s.status];
+    if (s.run_id) parts.push(`Mode: ${s.mode}`, `Run: ${s.run_id}`,
+      `${s.accepted_bytes} / ${s.expected_bytes} bytes`, `Updated: ${s.updated_at}`);
+    if (s.error) parts.push(`Blocker / failure: ${s.error}`);
+    if (s.sha256) parts.push(`Verified SHA-256: ${s.sha256}`);
+    panel.textContent = parts.join(' · ');
+  } catch {
+    panel.textContent = 'Unavailable';
+  }
+  setTimeout(tickFirmware, 5000);
+}
+tickFirmware();
+setInterval(tick, 2000);
+setInterval(tickLastScan, 15000);
+setInterval(() => { if (activeTab === 'bus') tickBus(); }, 3000);
+</script>
+</body></html>

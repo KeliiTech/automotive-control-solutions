@@ -1,0 +1,1785 @@
+{
+ "P0016": {
+  "title": "Crankshaft/Camshaft Position Correlation (Bank 1 Sensor A)",
+  "meaning": "Crankshaft/Camshaft Position Correlation (Bank 1 Sensor A).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0030": {
+  "title": "HO2S Heater Control Circuit (Bank 1 Sensor 1)",
+  "meaning": "HO2S Heater Control Circuit (Bank 1 Sensor 1).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0031": {
+  "title": "HO2S Heater Control Circuit Low (Bank 1 Sensor 1)",
+  "meaning": "HO2S Heater Control Circuit Low (Bank 1 Sensor 1).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0032": {
+  "title": "HO2S Heater Control Circuit High (Bank 1 Sensor 1)",
+  "meaning": "HO2S Heater Control Circuit High (Bank 1 Sensor 1).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0036": {
+  "title": "HO2S Heater Control Circuit (Bank 1 Sensor 2)",
+  "meaning": "HO2S Heater Control Circuit (Bank 1 Sensor 2).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0037": {
+  "title": "HO2S Heater Control Circuit Low (Bank 1 Sensor 2)",
+  "meaning": "HO2S Heater Control Circuit Low (Bank 1 Sensor 2).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0038": {
+  "title": "HO2S Heater Control Circuit High (Bank 1 Sensor 2)",
+  "meaning": "HO2S Heater Control Circuit High (Bank 1 Sensor 2).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0042": {
+  "title": "HO2S Heater Control Circuit (Bank 1 Sensor 3)",
+  "meaning": "HO2S Heater Control Circuit (Bank 1 Sensor 3).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0043": {
+  "title": "HO2S Heater Control Circuit Low (Bank 1 Sensor 3)",
+  "meaning": "The ECM drives the heater inside the Bank 1 Sensor 3 oxygen sensor (the post-catalyst sensor) and sees the control circuit voltage lower than expected \u2014 the heater circuit is pulling down, shorted, or the heater element has failed. Sensor 3 is post-cat and is NOT in the fuel-trim loop; short-term driving is generally safe.",
+  "causes": [
+   "Heater control wiring shorted to ground (chafe near the exhaust is the classic)",
+   "Shorted or failed heater element inside the sensor",
+   "Blown heater fuse",
+   "Corroded or water-intruded sensor connector",
+   "Poor ground on the heater circuit",
+   "PCM heater driver failure (last \u2014 rule everything else out first)"
+  ],
+  "checks": [
+   "Visual harness inspection along the sensor lead, especially near the exhaust",
+   "Check the O2 heater fuse",
+   "Heater supply voltage at the sensor connector, key on: expect roughly battery voltage (>= ~9-12 V)",
+   "Heater element resistance across the sensor's heater pins: typically a few ohms (~2-15 ohm depending on sensor)",
+   "Heater wires to ground with the sensor unplugged: should be open / >10 kohm",
+   "Unplug test: if the low reading returns to normal with the sensor unplugged, the sensor is pulling it down; if it stays low, the harness is shorted"
+  ],
+  "source": "Researched 2026-12-25 (Cortana chat) \u2014 the worked example for the DTC research pipeline.",
+  "filed_research": [
+   {
+    "vin": "3KPF24AD2LE248016",
+    "vehicle": "2020 Kia Optima",
+    "ts": "2026-12-26T11:35:40",
+    "entry": "research-P0043-20261226-113540.json"
+   }
+  ],
+  "last_researched": "2026-12-26T11:35:40",
+  "field_notes": [
+   {
+    "vin": "3KPF24AD2LE248016",
+    "ts": "2026-12-26T11:35:40",
+    "note": "P0043 was displayed by the v1 dashboard on 2026-12-25 and corrected the same night: it was a v1 parser artifact - the old reader concatenated both modules' empty Mode 03 replies ('43 00' + '43 00') and read the seam as a code. This car has never set P0043. Build 1 parses DTCs per module; the ECM and TCM both report no stored, pending, or permanent codes."
+   }
+  ]
+ },
+ "P0044": {
+  "title": "HO2S Heater Control Circuit High (Bank 1 Sensor 3)",
+  "meaning": "HO2S Heater Control Circuit High (Bank 1 Sensor 3).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0050": {
+  "title": "HO2S Heater Control Circuit (Bank 2 Sensor 1)",
+  "meaning": "HO2S Heater Control Circuit (Bank 2 Sensor 1).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0051": {
+  "title": "HO2S Heater Control Circuit Low (Bank 2 Sensor 1)",
+  "meaning": "HO2S Heater Control Circuit Low (Bank 2 Sensor 1).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0052": {
+  "title": "HO2S Heater Control Circuit High (Bank 2 Sensor 1)",
+  "meaning": "HO2S Heater Control Circuit High (Bank 2 Sensor 1).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0056": {
+  "title": "HO2S Heater Control Circuit (Bank 2 Sensor 2)",
+  "meaning": "HO2S Heater Control Circuit (Bank 2 Sensor 2).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0057": {
+  "title": "HO2S Heater Control Circuit Low (Bank 2 Sensor 2)",
+  "meaning": "HO2S Heater Control Circuit Low (Bank 2 Sensor 2).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0058": {
+  "title": "HO2S Heater Control Circuit High (Bank 2 Sensor 2)",
+  "meaning": "HO2S Heater Control Circuit High (Bank 2 Sensor 2).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0100": {
+  "title": "Mass or Volume Air Flow Circuit Malfunction",
+  "meaning": "Mass or Volume Air Flow Circuit Malfunction.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0101": {
+  "title": "Mass or Volume Air Flow Circuit Range/Performance",
+  "meaning": "Mass or Volume Air Flow Circuit Range/Performance.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0102": {
+  "title": "Mass or Volume Air Flow Circuit Low Input",
+  "meaning": "Mass or Volume Air Flow Circuit Low Input.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0103": {
+  "title": "Mass or Volume Air Flow Circuit High Input",
+  "meaning": "Mass or Volume Air Flow Circuit High Input.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0104": {
+  "title": "Mass or Volume Air Flow Circuit Intermittent",
+  "meaning": "Mass or Volume Air Flow Circuit Intermittent.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0105": {
+  "title": "Manifold Absolute Pressure/Barometric Pressure Circuit Malfunction",
+  "meaning": "Manifold Absolute Pressure/Barometric Pressure Circuit Malfunction.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0106": {
+  "title": "MAP/Barometric Pressure Circuit Range/Performance",
+  "meaning": "MAP/Barometric Pressure Circuit Range/Performance.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0107": {
+  "title": "MAP/Barometric Pressure Circuit Low Input",
+  "meaning": "MAP/Barometric Pressure Circuit Low Input.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0108": {
+  "title": "MAP/Barometric Pressure Circuit High Input",
+  "meaning": "MAP/Barometric Pressure Circuit High Input.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0110": {
+  "title": "Intake Air Temperature Circuit Malfunction",
+  "meaning": "Intake Air Temperature Circuit Malfunction.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0111": {
+  "title": "Intake Air Temperature Circuit Range/Performance",
+  "meaning": "Intake Air Temperature Circuit Range/Performance.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0112": {
+  "title": "Intake Air Temperature Circuit Low Input",
+  "meaning": "Intake Air Temperature Circuit Low Input.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0113": {
+  "title": "Intake Air Temperature Circuit High Input",
+  "meaning": "Intake Air Temperature Circuit High Input.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0115": {
+  "title": "Engine Coolant Temperature Circuit Malfunction",
+  "meaning": "Engine Coolant Temperature Circuit Malfunction.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0116": {
+  "title": "Engine Coolant Temperature Circuit Range/Performance",
+  "meaning": "Engine Coolant Temperature Circuit Range/Performance.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0117": {
+  "title": "Engine Coolant Temperature Circuit Low Input",
+  "meaning": "Engine Coolant Temperature Circuit Low Input.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0118": {
+  "title": "Engine Coolant Temperature Circuit High Input",
+  "meaning": "Engine Coolant Temperature Circuit High Input.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0120": {
+  "title": "Throttle Position Sensor A Circuit Malfunction",
+  "meaning": "Throttle Position Sensor A Circuit Malfunction.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0121": {
+  "title": "Throttle Position Sensor A Circuit Range/Performance",
+  "meaning": "Throttle Position Sensor A Circuit Range/Performance.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0122": {
+  "title": "Throttle Position Sensor A Circuit Low Input",
+  "meaning": "Throttle Position Sensor A Circuit Low Input.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0123": {
+  "title": "Throttle Position Sensor A Circuit High Input",
+  "meaning": "Throttle Position Sensor A Circuit High Input.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0125": {
+  "title": "Insufficient Coolant Temperature for Closed Loop Fuel Control",
+  "meaning": "Insufficient Coolant Temperature for Closed Loop Fuel Control.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0128": {
+  "title": "Coolant Thermostat (Coolant Temp Below Thermostat Regulating Temp)",
+  "meaning": "Coolant Thermostat (Coolant Temp Below Thermostat Regulating Temp).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0130": {
+  "title": "O2 Sensor Circuit Malfunction (Bank 1 Sensor 1)",
+  "meaning": "O2 Sensor Circuit Malfunction (Bank 1 Sensor 1).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0131": {
+  "title": "O2 Sensor Circuit Low Voltage (Bank 1 Sensor 1)",
+  "meaning": "O2 Sensor Circuit Low Voltage (Bank 1 Sensor 1).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0132": {
+  "title": "O2 Sensor Circuit High Voltage (Bank 1 Sensor 1)",
+  "meaning": "O2 Sensor Circuit High Voltage (Bank 1 Sensor 1).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0133": {
+  "title": "O2 Sensor Circuit Slow Response (Bank 1 Sensor 1)",
+  "meaning": "O2 Sensor Circuit Slow Response (Bank 1 Sensor 1).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0134": {
+  "title": "O2 Sensor Circuit No Activity Detected (Bank 1 Sensor 1)",
+  "meaning": "O2 Sensor Circuit No Activity Detected (Bank 1 Sensor 1).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0135": {
+  "title": "O2 Sensor Heater Circuit Malfunction (Bank 1 Sensor 1)",
+  "meaning": "O2 Sensor Heater Circuit Malfunction (Bank 1 Sensor 1).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0136": {
+  "title": "O2 Sensor Circuit Malfunction (Bank 1 Sensor 2)",
+  "meaning": "O2 Sensor Circuit Malfunction (Bank 1 Sensor 2).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0137": {
+  "title": "O2 Sensor Circuit Low Voltage (Bank 1 Sensor 2)",
+  "meaning": "O2 Sensor Circuit Low Voltage (Bank 1 Sensor 2).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0138": {
+  "title": "O2 Sensor Circuit High Voltage (Bank 1 Sensor 2)",
+  "meaning": "O2 Sensor Circuit High Voltage (Bank 1 Sensor 2).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0139": {
+  "title": "O2 Sensor Circuit Slow Response (Bank 1 Sensor 2)",
+  "meaning": "O2 Sensor Circuit Slow Response (Bank 1 Sensor 2).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0140": {
+  "title": "O2 Sensor Circuit No Activity Detected (Bank 1 Sensor 2)",
+  "meaning": "O2 Sensor Circuit No Activity Detected (Bank 1 Sensor 2).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0141": {
+  "title": "O2 Sensor Heater Circuit Malfunction (Bank 1 Sensor 2)",
+  "meaning": "O2 Sensor Heater Circuit Malfunction (Bank 1 Sensor 2).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0150": {
+  "title": "O2 Sensor Circuit Malfunction (Bank 2 Sensor 1)",
+  "meaning": "O2 Sensor Circuit Malfunction (Bank 2 Sensor 1).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0151": {
+  "title": "O2 Sensor Circuit Low Voltage (Bank 2 Sensor 1)",
+  "meaning": "O2 Sensor Circuit Low Voltage (Bank 2 Sensor 1).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0152": {
+  "title": "O2 Sensor Circuit High Voltage (Bank 2 Sensor 1)",
+  "meaning": "O2 Sensor Circuit High Voltage (Bank 2 Sensor 1).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0153": {
+  "title": "O2 Sensor Circuit Slow Response (Bank 2 Sensor 1)",
+  "meaning": "O2 Sensor Circuit Slow Response (Bank 2 Sensor 1).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0154": {
+  "title": "O2 Sensor Circuit No Activity Detected (Bank 2 Sensor 1)",
+  "meaning": "O2 Sensor Circuit No Activity Detected (Bank 2 Sensor 1).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0155": {
+  "title": "O2 Sensor Heater Circuit Malfunction (Bank 2 Sensor 1)",
+  "meaning": "O2 Sensor Heater Circuit Malfunction (Bank 2 Sensor 1).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0156": {
+  "title": "O2 Sensor Circuit Malfunction (Bank 2 Sensor 2)",
+  "meaning": "O2 Sensor Circuit Malfunction (Bank 2 Sensor 2).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0157": {
+  "title": "O2 Sensor Circuit Low Voltage (Bank 2 Sensor 2)",
+  "meaning": "O2 Sensor Circuit Low Voltage (Bank 2 Sensor 2).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0158": {
+  "title": "O2 Sensor Circuit High Voltage (Bank 2 Sensor 2)",
+  "meaning": "O2 Sensor Circuit High Voltage (Bank 2 Sensor 2).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0159": {
+  "title": "O2 Sensor Circuit Slow Response (Bank 2 Sensor 2)",
+  "meaning": "O2 Sensor Circuit Slow Response (Bank 2 Sensor 2).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0160": {
+  "title": "O2 Sensor Circuit No Activity Detected (Bank 2 Sensor 2)",
+  "meaning": "O2 Sensor Circuit No Activity Detected (Bank 2 Sensor 2).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0161": {
+  "title": "O2 Sensor Heater Circuit Malfunction (Bank 2 Sensor 2)",
+  "meaning": "O2 Sensor Heater Circuit Malfunction (Bank 2 Sensor 2).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0170": {
+  "title": "Fuel Trim Malfunction (Bank 1)",
+  "meaning": "Fuel Trim Malfunction (Bank 1).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0171": {
+  "title": "System Too Lean (Bank 1)",
+  "meaning": "System Too Lean (Bank 1).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0172": {
+  "title": "System Too Rich (Bank 1)",
+  "meaning": "System Too Rich (Bank 1).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0173": {
+  "title": "Fuel Trim Malfunction (Bank 2)",
+  "meaning": "Fuel Trim Malfunction (Bank 2).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0174": {
+  "title": "System Too Lean (Bank 2)",
+  "meaning": "System Too Lean (Bank 2).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0175": {
+  "title": "System Too Rich (Bank 2)",
+  "meaning": "System Too Rich (Bank 2).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0190": {
+  "title": "Fuel Rail Pressure Sensor Circuit Malfunction",
+  "meaning": "Fuel Rail Pressure Sensor Circuit Malfunction.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0191": {
+  "title": "Fuel Rail Pressure Sensor Circuit Range/Performance",
+  "meaning": "Fuel Rail Pressure Sensor Circuit Range/Performance.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0192": {
+  "title": "Fuel Rail Pressure Sensor Circuit Low Input",
+  "meaning": "Fuel Rail Pressure Sensor Circuit Low Input.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0193": {
+  "title": "Fuel Rail Pressure Sensor Circuit High Input",
+  "meaning": "Fuel Rail Pressure Sensor Circuit High Input.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0200": {
+  "title": "Injector Circuit Malfunction",
+  "meaning": "Injector Circuit Malfunction.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0201": {
+  "title": "Injector Circuit Malfunction \u2014 Cylinder 1",
+  "meaning": "Injector Circuit Malfunction \u2014 Cylinder 1.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0202": {
+  "title": "Injector Circuit Malfunction \u2014 Cylinder 2",
+  "meaning": "Injector Circuit Malfunction \u2014 Cylinder 2.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0203": {
+  "title": "Injector Circuit Malfunction \u2014 Cylinder 3",
+  "meaning": "Injector Circuit Malfunction \u2014 Cylinder 3.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0204": {
+  "title": "Injector Circuit Malfunction \u2014 Cylinder 4",
+  "meaning": "Injector Circuit Malfunction \u2014 Cylinder 4.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0205": {
+  "title": "Injector Circuit Malfunction \u2014 Cylinder 5",
+  "meaning": "Injector Circuit Malfunction \u2014 Cylinder 5.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0206": {
+  "title": "Injector Circuit Malfunction \u2014 Cylinder 6",
+  "meaning": "Injector Circuit Malfunction \u2014 Cylinder 6.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0207": {
+  "title": "Injector Circuit Malfunction \u2014 Cylinder 7",
+  "meaning": "Injector Circuit Malfunction \u2014 Cylinder 7.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0208": {
+  "title": "Injector Circuit Malfunction \u2014 Cylinder 8",
+  "meaning": "Injector Circuit Malfunction \u2014 Cylinder 8.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0217": {
+  "title": "Engine Overtemperature Condition",
+  "meaning": "Engine Overtemperature Condition.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0218": {
+  "title": "Transmission Overtemperature Condition",
+  "meaning": "Transmission Overtemperature Condition.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0219": {
+  "title": "Engine Overspeed Condition",
+  "meaning": "Engine Overspeed Condition.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0230": {
+  "title": "Fuel Pump Primary Circuit Malfunction",
+  "meaning": "Fuel Pump Primary Circuit Malfunction.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0300": {
+  "title": "Random/Multiple Cylinder Misfire Detected",
+  "meaning": "Random/Multiple Cylinder Misfire Detected.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0301": {
+  "title": "Cylinder 1 Misfire Detected",
+  "meaning": "Cylinder 1 Misfire Detected.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0302": {
+  "title": "Cylinder 2 Misfire Detected",
+  "meaning": "Cylinder 2 Misfire Detected.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0303": {
+  "title": "Cylinder 3 Misfire Detected",
+  "meaning": "Cylinder 3 Misfire Detected.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0304": {
+  "title": "Cylinder 4 Misfire Detected",
+  "meaning": "Cylinder 4 Misfire Detected.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0305": {
+  "title": "Cylinder 5 Misfire Detected",
+  "meaning": "Cylinder 5 Misfire Detected.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0306": {
+  "title": "Cylinder 6 Misfire Detected",
+  "meaning": "Cylinder 6 Misfire Detected.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0307": {
+  "title": "Cylinder 7 Misfire Detected",
+  "meaning": "Cylinder 7 Misfire Detected.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0308": {
+  "title": "Cylinder 8 Misfire Detected",
+  "meaning": "Cylinder 8 Misfire Detected.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0309": {
+  "title": "Cylinder 9 Misfire Detected",
+  "meaning": "Cylinder 9 Misfire Detected.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0310": {
+  "title": "Cylinder 10 Misfire Detected",
+  "meaning": "Cylinder 10 Misfire Detected.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0313": {
+  "title": "Misfire Detected with Low Fuel",
+  "meaning": "Misfire Detected with Low Fuel.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0316": {
+  "title": "Misfire Detected on Startup (First 1000 Revolutions)",
+  "meaning": "Misfire Detected on Startup (First 1000 Revolutions).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0320": {
+  "title": "Ignition/Distributor Engine Speed Input Circuit Malfunction",
+  "meaning": "Ignition/Distributor Engine Speed Input Circuit Malfunction.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0325": {
+  "title": "Knock Sensor 1 Circuit Malfunction (Bank 1)",
+  "meaning": "Knock Sensor 1 Circuit Malfunction (Bank 1).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0330": {
+  "title": "Knock Sensor 2 Circuit Malfunction (Bank 2)",
+  "meaning": "Knock Sensor 2 Circuit Malfunction (Bank 2).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0335": {
+  "title": "Crankshaft Position Sensor A Circuit Malfunction",
+  "meaning": "Crankshaft Position Sensor A Circuit Malfunction.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0336": {
+  "title": "Crankshaft Position Sensor A Circuit Range/Performance",
+  "meaning": "Crankshaft Position Sensor A Circuit Range/Performance.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0337": {
+  "title": "Crankshaft Position Sensor A Circuit Low Input",
+  "meaning": "Crankshaft Position Sensor A Circuit Low Input.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0338": {
+  "title": "Crankshaft Position Sensor A Circuit High Input",
+  "meaning": "Crankshaft Position Sensor A Circuit High Input.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0340": {
+  "title": "Camshaft Position Sensor A Circuit Malfunction (Bank 1)",
+  "meaning": "Camshaft Position Sensor A Circuit Malfunction (Bank 1).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0341": {
+  "title": "Camshaft Position Sensor A Circuit Range/Performance (Bank 1)",
+  "meaning": "Camshaft Position Sensor A Circuit Range/Performance (Bank 1).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0342": {
+  "title": "Camshaft Position Sensor A Circuit Low Input (Bank 1)",
+  "meaning": "Camshaft Position Sensor A Circuit Low Input (Bank 1).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0343": {
+  "title": "Camshaft Position Sensor A Circuit High Input (Bank 1)",
+  "meaning": "Camshaft Position Sensor A Circuit High Input (Bank 1).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0400": {
+  "title": "Exhaust Gas Recirculation Flow Malfunction",
+  "meaning": "Exhaust Gas Recirculation Flow Malfunction.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0401": {
+  "title": "Exhaust Gas Recirculation Flow Insufficient Detected",
+  "meaning": "Exhaust Gas Recirculation Flow Insufficient Detected.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0402": {
+  "title": "Exhaust Gas Recirculation Flow Excessive Detected",
+  "meaning": "Exhaust Gas Recirculation Flow Excessive Detected.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0403": {
+  "title": "Exhaust Gas Recirculation Circuit Malfunction",
+  "meaning": "Exhaust Gas Recirculation Circuit Malfunction.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0404": {
+  "title": "Exhaust Gas Recirculation Control Circuit Range/Performance",
+  "meaning": "Exhaust Gas Recirculation Control Circuit Range/Performance.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0405": {
+  "title": "EGR Sensor A Circuit Low",
+  "meaning": "EGR Sensor A Circuit Low.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0406": {
+  "title": "EGR Sensor A Circuit High",
+  "meaning": "EGR Sensor A Circuit High.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0410": {
+  "title": "Secondary Air Injection System Malfunction",
+  "meaning": "Secondary Air Injection System Malfunction.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0411": {
+  "title": "Secondary Air Injection System Incorrect Flow Detected",
+  "meaning": "Secondary Air Injection System Incorrect Flow Detected.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0412": {
+  "title": "Secondary Air Injection System Switching Valve A Circuit Malfunction",
+  "meaning": "Secondary Air Injection System Switching Valve A Circuit Malfunction.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0420": {
+  "title": "Catalyst System Efficiency Below Threshold (Bank 1)",
+  "meaning": "Catalyst System Efficiency Below Threshold (Bank 1).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0421": {
+  "title": "Warm Up Catalyst Efficiency Below Threshold (Bank 1)",
+  "meaning": "Warm Up Catalyst Efficiency Below Threshold (Bank 1).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0430": {
+  "title": "Catalyst System Efficiency Below Threshold (Bank 2)",
+  "meaning": "Catalyst System Efficiency Below Threshold (Bank 2).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0440": {
+  "title": "Evaporative Emission Control System Malfunction",
+  "meaning": "Evaporative Emission Control System Malfunction.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0441": {
+  "title": "Evaporative Emission Control System Incorrect Purge Flow",
+  "meaning": "Evaporative Emission Control System Incorrect Purge Flow.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0442": {
+  "title": "Evaporative Emission Control System Leak Detected (small leak)",
+  "meaning": "Evaporative Emission Control System Leak Detected (small leak).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0443": {
+  "title": "Evaporative Emission Control System Purge Control Valve Circuit Malfunction",
+  "meaning": "Evaporative Emission Control System Purge Control Valve Circuit Malfunction.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0446": {
+  "title": "Evaporative Emission Control System Vent Control Circuit Malfunction",
+  "meaning": "Evaporative Emission Control System Vent Control Circuit Malfunction.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0450": {
+  "title": "Evaporative Emission Control System Pressure Sensor Malfunction",
+  "meaning": "Evaporative Emission Control System Pressure Sensor Malfunction.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0455": {
+  "title": "Evaporative Emission Control System Leak Detected (gross leak)",
+  "meaning": "Evaporative Emission Control System Leak Detected (gross leak).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0456": {
+  "title": "Evaporative Emission Control System Leak Detected (very small leak)",
+  "meaning": "Evaporative Emission Control System Leak Detected (very small leak).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0457": {
+  "title": "Evaporative Emission Control System Leak Detected (fuel cap loose/off)",
+  "meaning": "Evaporative Emission Control System Leak Detected (fuel cap loose/off).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0460": {
+  "title": "Fuel Level Sensor Circuit Malfunction",
+  "meaning": "Fuel Level Sensor Circuit Malfunction.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0461": {
+  "title": "Fuel Level Sensor Circuit Range/Performance",
+  "meaning": "Fuel Level Sensor Circuit Range/Performance.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0462": {
+  "title": "Fuel Level Sensor Circuit Low Input",
+  "meaning": "Fuel Level Sensor Circuit Low Input.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0463": {
+  "title": "Fuel Level Sensor Circuit High Input",
+  "meaning": "Fuel Level Sensor Circuit High Input.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0500": {
+  "title": "Vehicle Speed Sensor Malfunction",
+  "meaning": "Vehicle Speed Sensor Malfunction.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0501": {
+  "title": "Vehicle Speed Sensor Range/Performance",
+  "meaning": "Vehicle Speed Sensor Range/Performance.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0502": {
+  "title": "Vehicle Speed Sensor Low Input",
+  "meaning": "Vehicle Speed Sensor Low Input.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0503": {
+  "title": "Vehicle Speed Sensor Intermittent/Erratic/High",
+  "meaning": "Vehicle Speed Sensor Intermittent/Erratic/High.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0505": {
+  "title": "Idle Control System Malfunction",
+  "meaning": "Idle Control System Malfunction.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0506": {
+  "title": "Idle Control System RPM Lower Than Expected",
+  "meaning": "Idle Control System RPM Lower Than Expected.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0507": {
+  "title": "Idle Control System RPM Higher Than Expected",
+  "meaning": "Idle Control System RPM Higher Than Expected.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0520": {
+  "title": "Engine Oil Pressure Sensor/Switch Circuit Malfunction",
+  "meaning": "Engine Oil Pressure Sensor/Switch Circuit Malfunction.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0521": {
+  "title": "Engine Oil Pressure Sensor/Switch Range/Performance",
+  "meaning": "Engine Oil Pressure Sensor/Switch Range/Performance.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0522": {
+  "title": "Engine Oil Pressure Sensor/Switch Low Voltage",
+  "meaning": "Engine Oil Pressure Sensor/Switch Low Voltage.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0523": {
+  "title": "Engine Oil Pressure Sensor/Switch High Voltage",
+  "meaning": "Engine Oil Pressure Sensor/Switch High Voltage.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0560": {
+  "title": "System Voltage Malfunction",
+  "meaning": "System Voltage Malfunction.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0562": {
+  "title": "System Voltage Low",
+  "meaning": "System Voltage Low.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0563": {
+  "title": "System Voltage High",
+  "meaning": "System Voltage High.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0571": {
+  "title": "Cruise Control/Brake Switch A Circuit Malfunction",
+  "meaning": "Cruise Control/Brake Switch A Circuit Malfunction.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0600": {
+  "title": "Serial Communication Link Malfunction",
+  "meaning": "Serial Communication Link Malfunction.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0601": {
+  "title": "Internal Control Module Memory Check Sum Error",
+  "meaning": "Internal Control Module Memory Check Sum Error.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0602": {
+  "title": "Control Module Programming Error",
+  "meaning": "Control Module Programming Error.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0603": {
+  "title": "Internal Control Module Keep Alive Memory (KAM) Error",
+  "meaning": "Internal Control Module Keep Alive Memory (KAM) Error.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0604": {
+  "title": "Internal Control Module Random Access Memory (RAM) Error",
+  "meaning": "Internal Control Module Random Access Memory (RAM) Error.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0605": {
+  "title": "Internal Control Module Read Only Memory (ROM) Error",
+  "meaning": "Internal Control Module Read Only Memory (ROM) Error.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0606": {
+  "title": "ECM/PCM Processor Fault",
+  "meaning": "ECM/PCM Processor Fault.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0620": {
+  "title": "Generator Control Circuit Malfunction",
+  "meaning": "Generator Control Circuit Malfunction.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0627": {
+  "title": "Fuel Pump A Control Circuit/Open",
+  "meaning": "Fuel Pump A Control Circuit/Open.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0628": {
+  "title": "Fuel Pump A Control Circuit Low",
+  "meaning": "Fuel Pump A Control Circuit Low.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0629": {
+  "title": "Fuel Pump A Control Circuit High",
+  "meaning": "Fuel Pump A Control Circuit High.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0630": {
+  "title": "VIN Not Programmed or Incompatible \u2014 ECM/PCM",
+  "meaning": "VIN Not Programmed or Incompatible \u2014 ECM/PCM.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0638": {
+  "title": "Throttle Actuator Control Range/Performance (Bank 1)",
+  "meaning": "Throttle Actuator Control Range/Performance (Bank 1).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0641": {
+  "title": "Sensor Reference Voltage A Circuit/Open",
+  "meaning": "Sensor Reference Voltage A Circuit/Open.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0642": {
+  "title": "Sensor Reference Voltage A Circuit Low",
+  "meaning": "Sensor Reference Voltage A Circuit Low.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0643": {
+  "title": "Sensor Reference Voltage A Circuit High",
+  "meaning": "Sensor Reference Voltage A Circuit High.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0650": {
+  "title": "Malfunction Indicator Lamp (MIL) Control Circuit Malfunction",
+  "meaning": "Malfunction Indicator Lamp (MIL) Control Circuit Malfunction.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0685": {
+  "title": "ECM/PCM Power Relay Control Circuit/Open",
+  "meaning": "ECM/PCM Power Relay Control Circuit/Open.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0688": {
+  "title": "ECM/PCM Power Relay Sense Circuit/Open",
+  "meaning": "ECM/PCM Power Relay Sense Circuit/Open.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0700": {
+  "title": "Transmission Control System (MIL Request)",
+  "meaning": "Transmission Control System (MIL Request).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0705": {
+  "title": "Transmission Range Sensor Circuit Malfunction (PRNDL Input)",
+  "meaning": "Transmission Range Sensor Circuit Malfunction (PRNDL Input).",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0710": {
+  "title": "Transmission Fluid Temperature Sensor Circuit Malfunction",
+  "meaning": "Transmission Fluid Temperature Sensor Circuit Malfunction.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0715": {
+  "title": "Input/Turbine Speed Sensor Circuit Malfunction",
+  "meaning": "Input/Turbine Speed Sensor Circuit Malfunction.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0716": {
+  "title": "Input/Turbine Speed Sensor Circuit Range/Performance",
+  "meaning": "Input/Turbine Speed Sensor Circuit Range/Performance.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0717": {
+  "title": "Input/Turbine Speed Sensor Circuit No Signal",
+  "meaning": "Input/Turbine Speed Sensor Circuit No Signal.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0720": {
+  "title": "Output Speed Sensor Circuit Malfunction",
+  "meaning": "Output Speed Sensor Circuit Malfunction.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0721": {
+  "title": "Output Speed Sensor Range/Performance",
+  "meaning": "Output Speed Sensor Range/Performance.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0722": {
+  "title": "Output Speed Sensor No Signal",
+  "meaning": "Output Speed Sensor No Signal.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0730": {
+  "title": "Incorrect Gear Ratio",
+  "meaning": "Incorrect Gear Ratio.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0731": {
+  "title": "Gear 1 Incorrect Ratio",
+  "meaning": "Gear 1 Incorrect Ratio.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0732": {
+  "title": "Gear 2 Incorrect Ratio",
+  "meaning": "Gear 2 Incorrect Ratio.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0733": {
+  "title": "Gear 3 Incorrect Ratio",
+  "meaning": "Gear 3 Incorrect Ratio.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0734": {
+  "title": "Gear 4 Incorrect Ratio",
+  "meaning": "Gear 4 Incorrect Ratio.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0735": {
+  "title": "Gear 5 Incorrect Ratio",
+  "meaning": "Gear 5 Incorrect Ratio.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0736": {
+  "title": "Reverse Incorrect Ratio",
+  "meaning": "Reverse Incorrect Ratio.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0740": {
+  "title": "Torque Converter Clutch Circuit Malfunction",
+  "meaning": "Torque Converter Clutch Circuit Malfunction.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0741": {
+  "title": "Torque Converter Clutch Circuit Performance or Stuck Off",
+  "meaning": "Torque Converter Clutch Circuit Performance or Stuck Off.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0742": {
+  "title": "Torque Converter Clutch Circuit Stuck On",
+  "meaning": "Torque Converter Clutch Circuit Stuck On.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0743": {
+  "title": "Torque Converter Clutch Circuit Electrical",
+  "meaning": "Torque Converter Clutch Circuit Electrical.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0750": {
+  "title": "Shift Solenoid A Malfunction",
+  "meaning": "Shift Solenoid A Malfunction.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0751": {
+  "title": "Shift Solenoid A Performance or Stuck Off",
+  "meaning": "Shift Solenoid A Performance or Stuck Off.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0752": {
+  "title": "Shift Solenoid A Stuck On",
+  "meaning": "Shift Solenoid A Stuck On.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0753": {
+  "title": "Shift Solenoid A Electrical",
+  "meaning": "Shift Solenoid A Electrical.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0755": {
+  "title": "Shift Solenoid B Malfunction",
+  "meaning": "Shift Solenoid B Malfunction.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0756": {
+  "title": "Shift Solenoid B Performance or Stuck Off",
+  "meaning": "Shift Solenoid B Performance or Stuck Off.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0757": {
+  "title": "Shift Solenoid B Stuck On",
+  "meaning": "Shift Solenoid B Stuck On.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0758": {
+  "title": "Shift Solenoid B Electrical",
+  "meaning": "Shift Solenoid B Electrical.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0760": {
+  "title": "Shift Solenoid C Malfunction",
+  "meaning": "Shift Solenoid C Malfunction.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0761": {
+  "title": "Shift Solenoid C Performance or Stuck Off",
+  "meaning": "Shift Solenoid C Performance or Stuck Off.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0762": {
+  "title": "Shift Solenoid C Stuck On",
+  "meaning": "Shift Solenoid C Stuck On.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0763": {
+  "title": "Shift Solenoid C Electrical",
+  "meaning": "Shift Solenoid C Electrical.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0765": {
+  "title": "Shift Solenoid D Malfunction",
+  "meaning": "Shift Solenoid D Malfunction.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0770": {
+  "title": "Shift Solenoid E Malfunction",
+  "meaning": "Shift Solenoid E Malfunction.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0780": {
+  "title": "Shift Malfunction",
+  "meaning": "Shift Malfunction.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0840": {
+  "title": "Transmission Fluid Pressure Sensor/Switch A Circuit Malfunction",
+  "meaning": "Transmission Fluid Pressure Sensor/Switch A Circuit Malfunction.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0841": {
+  "title": "Transmission Fluid Pressure Sensor/Switch A Circuit Range/Performance",
+  "meaning": "Transmission Fluid Pressure Sensor/Switch A Circuit Range/Performance.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0850": {
+  "title": "Park/Neutral Switch Input Circuit Malfunction",
+  "meaning": "Park/Neutral Switch Input Circuit Malfunction.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0868": {
+  "title": "Transmission Fluid Pressure Low",
+  "meaning": "Transmission Fluid Pressure Low.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0869": {
+  "title": "Transmission Fluid Pressure High",
+  "meaning": "Transmission Fluid Pressure High.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0882": {
+  "title": "TCM Power Input Signal Low",
+  "meaning": "TCM Power Input Signal Low.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0883": {
+  "title": "TCM Power Input Signal High",
+  "meaning": "TCM Power Input Signal High.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0884": {
+  "title": "TCM Power Input Signal Intermittent",
+  "meaning": "TCM Power Input Signal Intermittent.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0890": {
+  "title": "TCM Power Relay Sense Circuit Malfunction",
+  "meaning": "TCM Power Relay Sense Circuit Malfunction.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0894": {
+  "title": "Transmission Component Slipping",
+  "meaning": "Transmission Component Slipping.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0897": {
+  "title": "Transmission Fluid Deteriorated",
+  "meaning": "Transmission Fluid Deteriorated.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0A80": {
+  "title": "Replace Hybrid Battery Pack",
+  "meaning": "Replace Hybrid Battery Pack.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "P0A93": {
+  "title": "Inverter Cooling System Performance",
+  "meaning": "Inverter Cooling System Performance.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "U0001": {
+  "title": "High Speed CAN Communication Bus",
+  "meaning": "High Speed CAN Communication Bus.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "U0002": {
+  "title": "High Speed CAN Communication Bus Performance",
+  "meaning": "High Speed CAN Communication Bus Performance.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "U0073": {
+  "title": "Control Module Communication Bus Off",
+  "meaning": "Control Module Communication Bus Off.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "U0100": {
+  "title": "Lost Communication With ECM/PCM A",
+  "meaning": "Lost Communication With ECM/PCM A.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "U0101": {
+  "title": "Lost Communication With TCM",
+  "meaning": "Lost Communication With TCM.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "U0109": {
+  "title": "Lost Communication With Fuel Pump Control Module",
+  "meaning": "Lost Communication With Fuel Pump Control Module.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "U0121": {
+  "title": "Lost Communication With Anti-Lock Brake System (ABS) Control Module",
+  "meaning": "Lost Communication With Anti-Lock Brake System (ABS) Control Module.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "U0129": {
+  "title": "Lost Communication With Brake System Control Module",
+  "meaning": "Lost Communication With Brake System Control Module.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "U0140": {
+  "title": "Lost Communication With Body Control Module",
+  "meaning": "Lost Communication With Body Control Module.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button.",
+  "filed_research": [
+   {
+    "vin": "JM1BL1V7XC1631431",
+    "vehicle": "2012 Mazda",
+    "ts": "2026-12-26T16:54:49",
+    "entry": "research-U0140-20261226-165449.json"
+   }
+  ],
+  "last_researched": "2026-12-26T16:54:49"
+ },
+ "U0151": {
+  "title": "Lost Communication With Restraints Control Module",
+  "meaning": "Lost Communication With Restraints Control Module.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "U0155": {
+  "title": "Lost Communication With Instrument Panel Cluster (IPC) Control Module",
+  "meaning": "Lost Communication With Instrument Panel Cluster (IPC) Control Module.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "U0300": {
+  "title": "Internal Control Module Software Incompatibility",
+  "meaning": "Internal Control Module Software Incompatibility.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "U0401": {
+  "title": "Invalid Data Received From ECM/PCM A",
+  "meaning": "Invalid Data Received From ECM/PCM A.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "U0415": {
+  "title": "Invalid Data Received From Anti-Lock Brake System Control Module",
+  "meaning": "Invalid Data Received From Anti-Lock Brake System Control Module.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "U0422": {
+  "title": "Invalid Data Received From Body Control Module",
+  "meaning": "Invalid Data Received From Body Control Module.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "U3003": {
+  "title": "Battery Voltage",
+  "meaning": "Battery Voltage.",
+  "causes": [],
+  "checks": [],
+  "source": "Generic SAE definition (library seed) \u2014 car-specific research via the Research button."
+ },
+ "C0001": {
+  "title": "TCS Control Channel 'A' Valve 1",
+  "meaning": "The TCS solenoid (isolation) valve for the LF/RR diagonal brake circuit, inside the DSC hydraulic unit / control module (DSC HU/CM, Continental MK70). The module's own diagnostics found a malfunction in the solenoid valve or its internal circuit (subtype -01, general electrical failure). There is almost no external wiring in this circuit - the valve and its driver live inside the unit. Fail-safe when set: ABS/TCS/DSC functions are disabled and the brake/ABS/TCS-DSC warning lights come on, but base hydraulic braking is unaffected, so the car stops and drives normally. When C0001 and C0002 set together, the shared internal driver stage / solder joints inside the HU/CM are the prime suspect rather than two separate valve coils. Known intermittent pattern on this unit: passes at rest, fails under hard TCS demand (a wheel-spin launch), heat, or vibration. Mazda notes these DTCs are stored in non-volatile memory and are NOT erased by battery removal - a battery drain only resets the module's current-fault state, so the lights go out but the stored code remains in memory.",
+  "causes": [
+   "DSC HU/CM internal malfunction - solenoid valve coil or its internal driver circuit (Mazda's stated possible cause for this DTC)",
+   "Cracked or aged solder joints on the HU/CM valve-driver stage - the classic intermittent on this unit: fine at rest, fails under hard TCS demand, heat, or vibration",
+   "Low or interrupted power supply to the DSC HU/CM (fuse or supply wiring) - a shared cause when both diagonal channels set together",
+   "Poor DSC HU/CM ground",
+   "Damaged, corroded, or water-intruded HU/CM connector"
+  ],
+  "checks": [
+   "Check the DSC/ABS fuse(s); measure supply voltage at the HU/CM connector, key on - expect battery voltage",
+   "Check the HU/CM ground point for tightness and corrosion; voltage-drop the ground under load",
+   "Inspect the HU/CM connector for pushed-out pins, corrosion, or water intrusion",
+   "Clear the codes (parked, key on, engine off), then reproduce the demand: a hard launch with wheel spin on a loose surface. Codes that return only under TCS demand confirm the internal driver-stage pattern",
+   "If supply, ground, and connector are all good and both diagonal codes return together, the fault is inside the DSC HU/CM - specialist repair (reflow/rebuild) or replacement; there is no external valve wiring to fix",
+   "Do not expect a battery disconnect to erase it: Mazda stores these DTCs in non-volatile memory - a battery drain only resets the current-fault state"
+  ],
+  "source": "Mazda DSC HU/CM factory documentation (mazdamanuals.com DTC pages + DSC DTC table), seeded 2026-12-26.",
+  "filed_research": [
+   {
+    "vin": "JM1BL1V7XC1631431",
+    "vehicle": "2012 Mazda",
+    "ts": "2026-12-26T17:24:52",
+    "entry": "research-C0001-20261226-172452.json"
+   }
+  ],
+  "last_researched": "2026-12-26T17:24:52"
+ },
+ "C0002": {
+  "title": "TCS Control Channel 'B' Valve 1",
+  "meaning": "The TCS solenoid (isolation) valve for the RF/LR diagonal brake circuit, inside the DSC hydraulic unit / control module (DSC HU/CM, Continental MK70) - the second diagonal's valve, twin of C0001. The module's own diagnostics found a malfunction in the solenoid valve or its internal circuit (subtype -01, general electrical failure). The valve and its driver live inside the unit; there is almost no external wiring in this circuit. Fail-safe when set: ABS/TCS/DSC functions are disabled and the warning lights come on, but base hydraulic braking is unaffected. C0001 and C0002 setting together points at the shared internal driver stage / solder joints inside the HU/CM rather than two separate valve coils failing at once. Known intermittent pattern: passes at rest, fails under hard TCS demand (a wheel-spin launch), heat, or vibration. Mazda notes these DTCs are stored in non-volatile memory and are NOT erased by battery removal - a battery drain only resets the module's current-fault state.",
+  "causes": [
+   "DSC HU/CM internal malfunction - solenoid valve coil or its internal driver circuit (Mazda's stated possible cause for this DTC)",
+   "Cracked or aged solder joints on the HU/CM valve-driver stage - shared with C0001 when both diagonals set together",
+   "Low or interrupted power supply to the DSC HU/CM (fuse or supply wiring)",
+   "Poor DSC HU/CM ground",
+   "Damaged, corroded, or water-intruded HU/CM connector"
+  ],
+  "checks": [
+   "Check the DSC/ABS fuse(s); measure supply voltage at the HU/CM connector, key on - expect battery voltage",
+   "Check the HU/CM ground point for tightness and corrosion; voltage-drop the ground under load",
+   "Inspect the HU/CM connector for pushed-out pins, corrosion, or water intrusion",
+   "Clear the codes (parked, key on, engine off), then reproduce the demand: a hard launch with wheel spin on a loose surface. Codes that return only under TCS demand confirm the internal driver-stage pattern",
+   "If supply, ground, and connector are all good and both diagonal codes return together, the fault is inside the DSC HU/CM - specialist repair (reflow/rebuild) or replacement",
+   "Do not expect a battery disconnect to erase it: Mazda stores these DTCs in non-volatile memory - a battery drain only resets the current-fault state"
+  ],
+  "source": "Mazda DSC HU/CM factory documentation (mazdamanuals.com DTC pages + DSC DTC table), seeded 2026-12-26.",
+  "filed_research": [
+   {
+    "vin": "JM1BL1V7XC1631431",
+    "vehicle": "2012 Mazda",
+    "ts": "2026-12-26T17:24:52",
+    "entry": "research-C0002-20261226-172452.json"
+   }
+  ],
+  "last_researched": "2026-12-26T17:24:52"
+ },
+ "C0082": {
+  "title": "Brake System Malfunction Indicator",
+  "meaning": "On this Mazda DSC system, C0082 (subtype -48) is the module's brake-system malfunction indicator flag: the DSC HU/CM sets it alongside a primary DSC fault to announce that the brake system warning indication is being driven. It is a companion code, not a separate failed part - on this car it arrived together with the C0001/C0002 TCS valve faults. The fail-safe state is whatever the primary fault imposes (ABS/TCS/DSC off, warning lights on, base braking normal).",
+  "causes": [
+   "A primary DSC fault in the same module - on this car, the C0001/C0002 TCS valve faults; C0082 follows the primary code",
+   "DSC HU/CM internal malfunction flagging itself after a detected valve/driver failure"
+  ],
+  "checks": [
+   "Resolve the primary DSC codes first (C0001/C0002 on this car); C0082 should clear with them",
+   "If C0082 remains after the primary codes are fixed and cleared, re-check the HU/CM supply voltage, ground, and connector before suspecting the unit itself"
+  ],
+  "source": "Mazda DSC HU/CM factory documentation (mazdamanuals.com DTC pages + DSC DTC table), seeded 2026-12-26.",
+  "filed_research": [
+   {
+    "vin": "JM1BL1V7XC1631431",
+    "vehicle": "2012 Mazda",
+    "ts": "2026-12-26T17:24:53",
+    "entry": "research-C0082-20261226-172453.json"
+   }
+  ],
+  "last_researched": "2026-12-26T17:24:53"
+ },
+ "U0428": {
+  "title": "Invalid Data Received From Steering Angle Sensor Module",
+  "meaning": "Subtype -62, signal compare failure: the ABS/DSC module received steering-angle data from the steering angle sensor module (SASM) that it judged implausible against the other motion signals (yaw rate, lateral acceleration, wheel speeds). On this car the code is confirmed but NOT currently failing (status 0x68: confirmed, test not completed this operating cycle) - consistent with a one-moment disagreement during a violent wheel-spin launch with steering input, not a hard fault.",
+  "causes": [
+   "One-moment implausible steering-angle data during extreme wheel spin with rapid steering input - an event code, not a failed part",
+   "Steering angle sensor zero-point (calibration) drift or lost initialization",
+   "SASM connector or wiring intermittent",
+   "SASM internal fault (last - only if the code returns in normal driving)"
+  ],
+  "checks": [
+   "Watch whether it returns in normal driving; a code that stays away after the event was the event",
+   "Check the SASM connector for looseness or corrosion",
+   "Verify the steering-angle zero point; re-run SASM initialization if the code recurs",
+   "If it becomes active, read the SASM's own data (it answers at 738 but fences its DTC reads behind a diagnostic session)"
+  ],
+  "source": "Mazda DSC HU/CM factory documentation (mazdamanuals.com DTC pages + DSC DTC table), seeded 2026-12-26.",
+  "filed_research": [
+   {
+    "vin": "JM1BL1V7XC1631431",
+    "vehicle": "2012 Mazda",
+    "ts": "2026-12-26T17:24:53",
+    "entry": "research-U0428-20261226-172453.json"
+   }
+  ],
+  "last_researched": "2026-12-26T17:24:53"
+ }
+}
