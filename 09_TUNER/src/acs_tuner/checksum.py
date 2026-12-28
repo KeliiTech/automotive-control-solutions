@@ -21,6 +21,7 @@ import zlib
 from pathlib import Path
 
 from .dump import Dump
+from .engines import _crc16_gm
 from .identity import DESCRIPTOR_OFFSETS, parse_descriptor
 
 # ---------------------------------------------------------------- algorithms
@@ -228,12 +229,7 @@ def _calc_sum(data, bl) -> int:
     return (-total) & 0xFFFF
 
 def _crc_gm(data, crc, s, e) -> int:
-    crc &= 0xFFFF
-    for i in range(s, e + 1):
-        crc ^= data[i]
-        for _ in range(8):
-            crc = ((crc >> 1) ^ 0xA001) & 0xFFFF if crc & 1 else (crc >> 1) & 0xFFFF
-    return crc
+    return _crc16_gm(data, crc, s, e)
 
 def _calc_cvn(data, bl) -> int:
     crc = 0

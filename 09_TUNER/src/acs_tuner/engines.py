@@ -46,13 +46,26 @@ def _word_sum_twos_complement_be(data, bl) -> int:
     return (-total) & 0xFFFF
 
 
+def _make_crc16_gm_table() -> tuple[int, ...]:
+    """Build the reflected 0xA001 table once instead of eight bit steps/byte."""
+    table = []
+    for value in range(256):
+        crc = value
+        for _ in range(8):
+            crc = ((crc >> 1) ^ 0xA001) if crc & 1 else (crc >> 1)
+        table.append(crc & 0xFFFF)
+    return tuple(table)
+
+
+_CRC16_GM_TABLE = _make_crc16_gm_table()
+
+
 def _crc16_gm(data, crc, s, e) -> int:
+    """Incremental reflected CRC-16/ARC (GM engine), over inclusive [s, e]."""
     crc &= 0xFFFF
     for i in range(s, e + 1):
-        crc ^= data[i]
-        for _ in range(8):
-            crc = ((crc >> 1) ^ 0xA001) & 0xFFFF if crc & 1 else (crc >> 1) & 0xFFFF
-    return crc
+        crc = (crc >> 8) ^ _CRC16_GM_TABLE[(crc ^ data[i]) & 0xFF]
+    return crc & 0xFFFF
 
 
 def _crc16_gm_byteswap(data, bl) -> int:

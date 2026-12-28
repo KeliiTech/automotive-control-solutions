@@ -30,11 +30,36 @@ class Dump:
         return self.data[start:end]
 
 
-def make_working_copy(dump: Dump, dest_dir: Path, name: str = "working.bin") -> Path:
-    """Create the ONLY kind of file this tool is allowed to modify."""
-    dest_dir = Path(dest_dir)
-    dest_dir.mkdir(parents=True, exist_ok=True)
-    dest = dest_dir / name
-    shutil.copyfile(dump.path, dest)
-    assert sha256_of(dest) == dump.sha256, "working copy hash mismatch"
+def copy_file_verified(source_path: Path, dest_path: Path,
+                       expected_sha256: str | None = None) -> Path:
+    """Create a new file without overwriting; remove partial/bad copies."""
+    source = Path(source_path)
+    dest = Path(dest_path)
+    if source.resolve() == dest.resolve():
+        raise ValueError("source and destination must be different files")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    created = False
+    try:
+        with dest.open("xb") as output:
+            created = True
+            with source.open("rb") as input_file:
+                shutil.copyfileobj(input_file, output)
+    except Exception:
+        if created:
+            try:
+                dest.unlink()
+            except OSError:
+                pass
+        raise
+    actual = sha256_of(dest)
+    if expected_sha256 is not None and actual != expected_sha256:
+        dest.unlink()
+        raise ValueError("copied file hash differs from the expected source hash")
     return dest
+
+
+def make_working_copy(dump: Dump, dest_dir: Path, name: str = "working.bin") -> Path:
+    """Create a new working copy; never overwrite an existing file."""
+    dest_dir = Path(dest_dir)
+    dest = dest_dir / name
+    return copy_file_verified(dump.path, dest, dump.sha256)

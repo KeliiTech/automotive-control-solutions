@@ -74,7 +74,11 @@ class E98ReadSession:
 
 
 def open_device(kind: str, **kwargs):
-    """Factory with a hard stop: only the simulator is implemented."""
+    """Factory. "simulated" = the E98 bench simulator (unchanged);
+    "elm327" = the live OBD-II read path in obd.py (socket transport)."""
+    if kind == "elm327":
+        from .obd import Elm327
+        return Elm327.connect(kwargs["host"], int(kwargs.get("port", 35000)))
     if kind == "simulated":
         return SimulatedE98(kwargs["image"])
     raise BenchGuardError(

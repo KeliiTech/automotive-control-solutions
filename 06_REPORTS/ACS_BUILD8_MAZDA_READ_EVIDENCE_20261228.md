@@ -1,0 +1,50 @@
+# ACS Build 8 — Mazda PE read-path evidence ledger
+
+Date: 2026-12-28 UTC
+Scope: native ACS read-only acquisition engineering; no vehicle I/O, ECU reset, security attempt, write, erase, programming, purchase, installation, credential change, or KELII/Dell file modification.
+
+Evidence labels:
+- Verified source/config: exact code or registry/file metadata was inspected.
+- Offline only: a fixture/mock/test exercised code without the PCM.
+- Unverified: not established for this installed PCM or transport.
+
+## Protocol and transport decisions
+
+| Decision | Evidence | Status / decision |
+|---|---|---|
+| The deployed tablet transport is binary VCX, not the PE reference's ELM socket. | `obd-dash/vcx_adapter.py` and `test_vcx_adapter.py` implement/test the binary framing. The KELII `acs_mazda_pe/transport.py` converts request PDUs to ASCII hex/CR and parses an ELM `>` prompt. | Verified mismatch. Keep native VCX adapter; do not route ELM text to it. Adapter tests are not PCM-read evidence. |
+| The ACS upload core may send only an explicitly profiled `0x35` / upload-direction `0x36` / `0x37` transaction. | `firmware_acquisition.py` binds `FirmwareReadPermit` to identity, transport, CAN IDs, region, and `AccessGrant`; adapter method refuses unpermitted services before wire I/O. 12 adapter tests and 50 ACS tests pass offline. | Implemented generic mechanics only; target behavior remains unverified. Do not widen the ordinary diagnostic allowlist. |
+| No Mazda PE session/security sequence is established. | KELII `read_client.py` uses session subfunctions `0x02`/`0x03` and candidate SecurityAccess `0x27` attempts; KELII tests use `MockEcuTransport`, not the PCM. Its `finally` path sends ECUReset `0x11 0x01` after session entry. | Do not import or issue the candidate-key path, speculative session/security requests, or reset. Require a documented authorized read-access method. |
+| The KELII `0x35` request format/range is not a Mazda memory map. | Reference code encodes ALFID `0x44` (four-byte address/length) and defaults to `(0, 2 MiB)`. Offline tests override the range with 32 KiB synthetic images. | Treat as a design assumption. No 2 MiB default is used by the native profile. |
+| KELII transfer mechanics are useful only as generic design reference. | Its mock path derives block size from `maxNumberOfBlockLength`, transfers `0x36` blocks, handles pending, and checks length. No target communication capture exists. | Native core already parses negotiated block length, checks counters/length, handles pending without resend, and exports create-only with SHA-256/read-back. No target transfer behavior is proven. |
+| Production acquisition orchestration is not implemented. | `cli.py` exposes `firmware-status` only; `UdsUploadReader.read_region()` and `assemble_image_export()` are callable/tested primitives, but there is no live `firmware-read` CLI/workflow that opens a session, supplies a target access grant, reads every profiled region, and exports the original. | Core mechanics and wire exchange are offline-tested; adding an evidence-supported controlled workflow remains engineering work after method/access/coverage evidence exists. |
+| Complete-image coverage is unknown. | `specs/mazda_pe_firmware_read_profile.json` has `regions: []`, `scope: unknown`, and no image size/coverage evidence. The existing session records contain no identified raw PDU/request/transmit fields. No Mazda image/capture was found in the scoped KELII ACS project or `acs-obd`. | Do not claim a full image until an authoritative map or supported reader coverage report establishes regions, total bytes, omissions, and scope. |
+| Controller checksum and restore are not read gates. | Native manifest fields keep file SHA-256 separate from controller checksum and restore compatibility. | Preserve one create-only original plus verified manifest/bytes. Report controller checksum/restore separately; second copy is optional resilience. |
+
+## Public Mazda documentation check
+
+- Mazda TSB 01-024/12 (last issued 2012-11-07) covers certain 2012 Mazda3 SKYACTIV 2.0L vehicles and lists `PE2G-188K2-M or later` for the FED M/T calibration file. That string matches the saved electronic F188 value. The saved VIN prefix/final-six sequence falls inside the bulletin's published VIN range; production-date and campaign applicability are not established here. The TSB expressly says the listed calibration numbers are for PCM reprogramming purposes only and may not be actual PCM order part numbers. It instructs IDS to reprogram to the latest calibration; it does not describe reading the installed raw image or its memory map. Source: Mazda TSB 01-024/12, NHTSA-hosted original PDF, `https://static.nhtsa.gov/odi/tsbs/2012/SB-10097861-2532.pdf` (accessed 2026-12-28).
+- Mazda's current public PCM Reflashing page describes MMP as programming applicable vehicles to the latest calibration and lists MMP 143.00 for 2017-and-earlier models. It provides no raw-image read sequence, session/access procedure, or full-memory coverage report. This describes the public reflash product, not the totality of Mazda capabilities; absence from the page does not prove that no authorized read capability exists. Source: Mazda Service Info, “PCM Reflashing,” `https://www.mazdaserviceinfo.com/pcm-reflashing` (accessed 2026-12-28).
+- These sources narrow identity/calibration context but do not establish the ACS target read sequence, authorized read access, address/length regions, or complete installed-image coverage. The reflash route is not being substituted for ACS.
+
+## Existing Windows/J2534 alternative
+
+- KELII is Linux. Its mounted `/mnt/windows-xlite` has no `VCXPT32.dll`, `J2534Tool.exe`, or `VX Manager.exe`; KELII has no `dotnet`, Wine, Wine64, Mono, or QEMU executable. `virsh qemu:///session` lists no domains; `qemu:///system` is not accessible because there is no polkit agent. Do not install or create a VM.
+- A separate existing Dell Windows host is reachable through the already-authorized KELII SSH route with strict host verification. Read-only checks confirmed `C:\ProgramData\VCX\Apps\PASSTHRU\VCXPT32.dll` (111,616 bytes; SHA-256 `53f2c09e398a5be0971936d1d95ae48f6e4753717159fc7b11cb0257374d2e95`) and `J2534Tool.exe` (487,424 bytes; SHA-256 `dbd50902e0e9bd7450609ad441a05bcdcbbe5468acbe4fb81afa98bf4852cab4`). The `WOW6432Node\PassThruSupport.04.04\VXDIAG - J2534` registry entry points to these files and `VCXPT32.ini`, reports API/ProductVersion 04.04, and advertises CAN/ISO15765. `J2534Tool.exe` was not launched.
+- User reports that Dell with HP Tuners has previously written to ECMs and programmed a Ford BCM over PassThru. Treat this as user-reported historical evidence of a working generic J2534/pass-through programming workflow; no such operation was repeated in this session, and the exact relationship to the registered `VCXPT32.dll`/Nano path was not independently checked. It does not establish Mazda PE raw-read behavior or complete read coverage.
+- User reports that VersaTuner is on the Dell and connects to the Mazda. A read-only Windows uninstall-registry query now reports two matching `VersaTuner Free` entries at version `26.2.2.0`; one `DisplayIcon` points to `C:\Users\Admin\AppData\Local\Package Cache\{02E2D7B6-D61D-4F46-B579-A87BB7BDFCEE}\VersaTuner.exe`. These records do not prove two separate installations, a successful current launch, or a raw backup. The common app-data roots `AppData\Local\VersaTuner`, `AppData\Roaming\VersaTuner`, `Documents\VersaTuner`, and `ProgramData\VersaTuner` were absent; no files were found there. The archived software audit describes the Free edition as logging/DTC and the stock image backup as occurring during tune installation (a programming workflow); do not run that workflow for this read-only task. Other data locations remain unsearched, and any already-saved backup/log should be inspected by path if found.
+- The only discovered Dell Python runtime on PATH is 3.11.15 64-bit AMD64; the J2534 registration is under the 32-bit registry branch. The connected-device query returned no VXDIAG/VCX/PassThru name match at the time checked. Thus current Nano enumeration on Dell remains unverified, although prior HP Tuners PassThru use and VersaTuner Mazda connection are reported. No vehicle was connected or queried. The Dell path is established by report for prior Ford writes and Mazda tool connection, but remains unproven for Mazda PE raw read.
+
+
+## Ghidra and reverse-engineering scope
+
+- KELII has Java and Ghidra `12.2_PUBLIC` with `ghidraRun` and `support/analyzeHeadless`. Existing `AcsE98Reimport` projects and the saved summary are for a 4 MiB GM E98 PowerPC BE VLE dump; the summary reports zero functions.
+- No Mazda PE firmware image, relevant compiled Mazda reader, or raw Mazda communication capture was found in the scoped project/session records. Running Ghidra on the unrelated E98 dump would not establish Mazda PE protocol, so no unrelated analysis was performed. The KELII Mazda implementation is Python source; its source call order and tests were traced directly.
+
+## Remaining evidence and next path
+
+1. Exact target direct-read sequence and response behavior, including which documented session/access procedure is authorized for this PE calibration.
+2. An authoritative memory map or supported reader coverage report for all regions/bytes in the requested image (not the KELII 2 MiB assumption).
+3. If the J2534 route is needed, existing Nano enumeration/self-test on the Dell without launching a vehicle operation; this is not a substitute for items 1–2.
+
+Current readiness result: `acs-tuner firmware-status` exits 3, reports `vehicle_io_performed: false`, and lists target upload behavior, authorized access, authoritative regions, and full coverage as evidence gaps. Offline tests do not change that status. No controlled vehicle read is ready to request yet.

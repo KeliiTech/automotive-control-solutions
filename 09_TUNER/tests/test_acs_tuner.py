@@ -15,6 +15,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from acs_tuner.dump import Dump, make_working_copy          # noqa: E402
 from acs_tuner.identity import parse_descriptor, extract_identifiers  # noqa: E402
 from acs_tuner.checksum import ALGORITHMS, run_attack, verify_image, _crc16  # noqa: E402
+from acs_tuner import checksum as checksum_module                  # noqa: E402
+from acs_tuner import engines as engines_module                    # noqa: E402
 from acs_tuner.definitions import parse_cluster, convert    # noqa: E402
 from acs_tuner.transport import BenchGuard, BenchGuardError, open_device  # noqa: E402
 from acs_tuner.cli import main                              # noqa: E402
@@ -58,6 +60,21 @@ def test_crc16_known_vectors():
     assert ALGORITHMS["crc16_x25"](b"123456789") == 0x906E
     assert ALGORITHMS["crc16_ccitt_false"](b"123456789") == 0x29B1
     assert ALGORITHMS["crc16_modbus"](b"123456789") == 0x4B37
+
+
+def test_engine_crc16_gm_matches_reflected_vector_and_is_incremental():
+    data = bytes((i * 31 + 7) & 0xFF for i in range(4096))
+    known = b"123456789"
+    expected = ALGORITHMS["crc16_arc"](known)
+    assert expected == 0xBB3D
+    assert engines_module._crc16_gm(known, 0, 0, len(known) - 1) == expected
+    assert checksum_module._crc_gm(known, 0, 0, len(known) - 1) == expected
+
+    whole = engines_module._crc16_gm(data, 0, 0, len(data) - 1)
+    first = engines_module._crc16_gm(data, 0, 0, 2047)
+    split = engines_module._crc16_gm(data, first, 2048, len(data) - 1)
+    assert split == whole
+
 
 
 def test_sum_variants():
@@ -112,9 +129,33 @@ def test_checksum_corrupted_copy_fails(tmp_path):
     assert status == "UNVERIFIED"
 
 
-@needs_dump
-def test_attack_runs_and_reports(tmp_path):
-    result = run_attack(Dump(DUMP_PATH))
+def test_attack_runs_and_reports(monkeypatch):
+    """Exercise the checksum search on small fixture regions, not 4 MiB E98.
+
+    The production diagnostic can be intentionally expensive; the unit test
+    needs to verify enumeration/reporting, not repeat a full historical dump
+    search on every project test run.
+    """
+    offsets = (0x80, 0x100, 0x180, 0x200, 0x280)
+    ends = {offset: offset + 0x60 for offset in offsets}
+    monkeypatch.setattr(checksum_module, "DESCRIPTOR_OFFSETS", offsets)
+    monkeypatch.setattr(checksum_module, "SEGMENT_ENDS", ends)
+
+    class FixtureDump:
+        def __init__(self):
+            self.data = bytearray(b"\x00" * 0x400)
+            for offset in offsets:
+                record = (struct.pack(">HH", 0x6862, 0x8102)
+                          + b"\x20\x00\xc1"
+                          + struct.pack(">H", 0x6FCF)
+                          + b"AB\xff\xff\x00\x00\x00"
+                          + b"12677071")
+                self.data[offset - 2:offset + 22] = record
+
+        def slice(self, start, end):
+            return bytes(self.data[start:end])
+
+    result = run_attack(FixtureDump())
     assert result["combinations_tested"] > 1000
     # any claimed consistent scheme must cover all five segments
     if result["consistent_scheme"]:
