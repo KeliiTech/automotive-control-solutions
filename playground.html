@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACS Playground - Test Protocols, Simulators, Scan Tools</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #0d1117; color: #e6edf3; line-height: 1.55; }
+  header { padding: 20px 16px 8px; max-width: 880px; margin: 0 auto; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 20px; margin: 0 0 8px; }
+  .sub { color: #9aa7b4; margin: 0 0 12px; }
+  main { max-width: 880px; margin: 0 auto; padding: 0 16px 40px; }
+  section { background: #161b22; border: 1px solid #2b3442; border-radius: 12px; padding: 16px; margin: 14px 0; }
+  a { color: #58a6ff; }
+  .btn { display: inline-block; background: #1f6feb; color: #fff; border: 0; border-radius: 8px; padding: 10px 16px; font-size: 15px; cursor: pointer; text-decoration: none; }
+  .btn.alt { background: #2b3442; color: #e6edf3; }
+  .btn:active { transform: translateY(1px); }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .fine { color: #9aa7b4; font-size: 13px; }
+  code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .big { font-size: 34px; font-weight: 700; letter-spacing: 1px; }
+  .gauge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+  .gauge { background: #0d1117; border: 1px solid #2b3442; border-radius: 10px; padding: 10px; text-align: center; }
+  .gauge .v { font-size: 24px; font-weight: 700; }
+  .gauge .k { color: #9aa7b4; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  .frame { background: #0d1117; border: 1px solid #2b3442; border-radius: 8px; padding: 10px 12px; overflow-x: auto; white-space: nowrap; }
+  input[type=text] { background: #0d1117; border: 1px solid #2b3442; color: #e6edf3; border-radius: 8px; padding: 10px 12px; font-size: 16px; width: 180px; text-transform: uppercase; }
+  .tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+  .tool { background: #0d1117; border: 1px solid #2b3442; border-radius: 10px; padding: 12px; }
+  .tool h3 { margin: 0 0 6px; font-size: 16px; }
+  .proto { border-left: 3px solid #1f6feb; padding: 4px 0 4px 12px; margin: 12px 0; }
+  .ok { color: #3fb950; } .warn { color: #d29922; } .bad { color: #f85149; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  td, th { border-bottom: 1px solid #2b3442; padding: 6px 8px; text-align: left; vertical-align: top; }
+</style>
+</head>
+<body>
+<header>
+  <p class="fine"><a href="index.html">ACS Firmware School</a> &nbsp;/&nbsp; PLAYGROUND &nbsp;&middot;&nbsp; <a href="learn.html">Starter Path</a> &nbsp;&middot;&nbsp; <a href="system-map/">Vehicle System Map</a></p>
+  <h1>The Playground</h1>
+  <p class="sub">Test protocols, simulators, and the real scan tools. Everything on this page runs in your browser. Nothing here touches a car - that is the point. Learn it here, where a mistake costs nothing.</p>
+  <p><a class="btn" href="http://100.82.76.121:8765" target="_blank" rel="noopener">Open the ACS Dashboard</a></p>
+  <p class="fine">The dashboard is the real tool, running on the tablet. The link opens it on the home network / tailnet. Off the network it will not load - use this playground instead, it teaches the same protocols.</p>
+</header>
+<main>
+
+<section id="hex">
+  <h2>1. Counting in hex - the trainer</h2>
+  <p>ECU work is counting in base 16. Two hex digits are one byte. Step the counter and watch decimal, hex, and binary move together.</p>
+  <div class="row">
+    <button class="btn alt" id="hex-minus" type="button">- 1</button>
+    <div class="big mono" id="hex-value">0x00</div>
+    <button class="btn alt" id="hex-plus" type="button">+ 1</button>
+    <button class="btn alt" id="hex-plus16" type="button">+ 16</button>
+    <button class="btn alt" id="hex-reset" type="button">Reset</button>
+  </div>
+  <p class="mono" id="hex-detail">decimal 0 &middot; binary 0000 0000</p>
+  <hr style="border-color:#2b3442">
+  <p><strong>Quiz.</strong> <span id="quiz-q">Press New question.</span></p>
+  <div class="row">
+    <input type="text" id="quiz-a" placeholder="your answer" autocomplete="off">
+    <button class="btn" id="quiz-check" type="button">Check</button>
+    <button class="btn alt" id="quiz-new" type="button">New question</button>
+    <span id="quiz-score" class="fine">Score: 0 / 0</span>
+  </div>
+  <p id="quiz-msg" role="status"></p>
+</section>
+
+<section id="sim">
+  <h2>2. Live scan simulator</h2>
+  <p>A simulated engine answering Mode 01 requests, the same way the real tool's simulator does. Start it, rev it, drive it. Watch the raw frame under the gauges - that is the actual request and response the car would send for RPM.</p>
+  <div class="gauge-grid">
+    <div class="gauge"><div class="v" id="g-rpm">0</div><div class="k">RPM</div></div>
+    <div class="gauge"><div class="v" id="g-spd">0</div><div class="k">Speed km/h</div></div>
+    <div class="gauge"><div class="v" id="g-clt">18</div><div class="k">Coolant C</div></div>
+    <div class="gauge"><div class="v" id="g-thr">0</div><div class="k">Throttle %</div></div>
+    <div class="gauge"><div class="v" id="g-maf">0.0</div><div class="k">MAF g/s</div></div>
+    <div class="gauge"><div class="v" id="g-adv">0.0</div><div class="k">Timing adv</div></div>
+    <div class="gauge"><div class="v" id="g-stft">0.0</div><div class="k">STFT %</div></div>
+    <div class="gauge"><div class="v" id="g-ltft">0.0</div><div class="k">LTFT %</div></div>
+  </div>
+  <p></p>
+  <div class="row">
+    <button class="btn" id="sim-start" type="button">Start engine</button>
+    <button class="btn alt" id="sim-rev" type="button">Rev</button>
+    <button class="btn alt" id="sim-drive" type="button">Drive</button>
+    <button class="btn alt" id="sim-stop" type="button">Key off</button>
+  </div>
+  <p class="fine">Raw bus, RPM request and response (functional addressing, CAN ID 0x7DF asks, 0x7E8 answers):</p>
+  <p class="frame mono" id="sim-frame">7DF: 02 01 0C 00 00 00 00 00 &nbsp;&rarr;&nbsp; 7E8: -- -- -- --</p>
+  <p class="fine">Decode: 01 = Mode 01, 0C = the RPM PID. The answer 41 0C means "Mode 01 reply, RPM" and the next two bytes divided by 4 are the revs. Try it against the gauge.</p>
+</section>
+
+<section id="proto">
+  <h2>3. Test protocols - requests, responses, refusals</h2>
+  <p>Every conversation with a module is bytes out, bytes back. These are the real shapes, read-only. Learn to read them here and a real scan stops looking like magic.</p>
+
+  <div class="proto">
+    <p><strong>Mode 01 - live data (OBD).</strong> Ask every module at once (functional address 0x7DF), the engine answers on 0x7E8.</p>
+    <p class="frame mono">ask: 01 0C &nbsp;&nbsp; answer: 41 0C 0B B8</p>
+    <p class="fine">41 = "answer to mode 01". 0C = RPM. 0x0BB8 = 3000, divided by 4 = <strong>750 RPM</strong>. Every Mode 01 value has a formula like this. The formula is the definition.</p>
+  </div>
+
+  <div class="proto">
+    <p><strong>UDS 0x22 - read the VIN.</strong> Ask one module (the engine, 0x7E0) for data identifier F190.</p>
+    <p class="frame mono">ask: 22 F1 90 &nbsp;&nbsp; answer: 62 F1 90 4A 4D 31 42 4C 31 56 37 58 43 31 36 33 31 34 33 31</p>
+    <p class="fine">62 = "answer to 0x22" (request + 0x40). The bytes after F1 90 are ASCII: JM1BL1V7XC1631431. Letters and numbers are bytes too - hex is just how we write them.</p>
+  </div>
+
+  <div class="proto">
+    <p><strong>UDS 0x19 - read trouble codes.</strong> Ask a module what it wrote down.</p>
+    <p class="frame mono">ask: 19 02 FF &nbsp;&nbsp; answer: 59 02 FF C0 01 01 C0 02 01 ...</p>
+    <p class="fine">59 = answer to 0x19. Then groups of four bytes: three for the code, one for its status. C0 01 01 decodes to code C0001, status 01 - the same code the lookup below explains. Status bits say whether it is current, stored, or already healed.</p>
+  </div>
+
+  <div class="proto">
+    <p><strong>UDS 0x14 - clear codes.</strong> Ask a module to erase its notes.</p>
+    <p class="frame mono">ask: 14 FF FF FF &nbsp;&nbsp; answer: 54</p>
+    <p class="fine">54 = done. The note is erased - the fault is not fixed. A good tool re-reads after clearing to prove the erase took, and the car decides later whether the code comes back.</p>
+  </div>
+
+  <div class="proto">
+    <p><strong>The refusal - negative response 0x7F.</strong> Modules say no, with a reason code (the NRC).</p>
+    <p class="frame mono">answer: 7F 22 31</p>
+    <p class="fine">7F = refusal, 22 = the service refused, 31 = request out of range (you asked for something that does not exist here). Other common ones: 11 service not supported, 13 wrong length, 22 conditions not correct, 78 "still working on it" - that one is not a no, it means wait. Reading refusals is half of diagnostics.</p>
+  </div>
+</section>
+
+<section id="dtc">
+  <h2>4. Code lookup - the real library</h2>
+  <p>This is the actual ACS code library, all 238 definitions, the same data the dashboard carries. Type any code.</p>
+  <div class="row">
+    <input type="text" id="dtc-in" placeholder="P0300" maxlength="5">
+    <button class="btn" id="dtc-go" type="button">Look up</button>
+    <span class="fine">Try: P0300, C0001, U0140</span>
+  </div>
+  <p id="dtc-out" role="status"></p>
+  <p class="fine">From a real car: a 2012 Mazda3 lit its ABS and traction lights. Broadcast scanners showed nothing. A module-by-module UDS read found five stored codes in the ABS module - C0001, C0002, C0082, U0428, U0140. Look them up. Together they told one story: an internal fault in the ABS hydraulic unit's valve drivers, showing up under traction-control load. That is what asking the right module the right question buys you.</p>
+</section>
+
+<section id="tools">
+  <h2>5. The scan tools - what each one is</h2>
+  <div class="tool-grid">
+    <div class="tool">
+      <h3>ACS Dashboard</h3>
+      <p>The tool itself. Live data, full scans, per-module codes, clear with proof, per-vehicle records, a research queue that files what it finds. Runs on the tablet, talks to whichever bridge is plugged in.</p>
+      <p><a class="btn" href="http://100.82.76.121:8765" target="_blank" rel="noopener">Open it</a></p>
+    </div>
+    <div class="tool">
+      <h3>Veepeak OBDCheck BLE+</h3>
+      <p>A Bluetooth ELM327 adapter. The bridge app turns it into endpoint 127.0.0.1:35000 on the tablet. Honest limit: it wires the high-speed CAN pins only, so modules on the medium-speed bus stay invisible through it.</p>
+    </div>
+    <div class="tool">
+      <h3>VXDIAG VCX NANO</h3>
+      <p>A J2534-class adapter on USB. The ACS USB Bridge app puts it on endpoint 127.0.0.1:35002, and the OpenVCX client in the repo speaks its protocol - license handshake, CAN channels, live reads, no vendor software involved.</p>
+    </div>
+    <div class="tool">
+      <h3>J2534 pass-thru</h3>
+      <p>The industry standard adapter interface. Factory software and ACS both speak to adapters this way. The bridge layer means a J2534 unit can join the same dashboard the ELM uses.</p>
+    </div>
+    <div class="tool">
+      <h3>ELM327 (Wi-Fi / USB / Bluetooth)</h3>
+      <p>The little interpreter chip in most cheap adapters. Slow, simple, everywhere. Fine for Mode 01 live data and learning the shapes - the protocols above are its native language.</p>
+    </div>
+    <div class="tool">
+      <h3>The library</h3>
+      <p>238 code definitions, module identities, per-vehicle records - data files in the repo that every real scan adds to. Knowledge as files you can open, not answers you have to take on faith.</p>
+    </div>
+  </div>
+  <p class="fine">The pattern under all of it: adapter plugs into the car, a bridge turns the adapter into an endpoint, the software connects to the endpoint. Swap any piece, keep the rest.</p>
+</section>
+
+</main>
+<script src="dtc-data.js"></script>
+<script>
+(function () {
+  // ---- Hex trainer ----
+  var val = 0, score = 0, asked = 0, quiz = null;
+  var hv = document.getElementById('hex-value'), hd = document.getElementById('hex-detail');
+  function hex2(n) { return '0x' + n.toString(16).toUpperCase().padStart(2, '0'); }
+  function bin8(n) { var b = n.toString(2).padStart(8, '0'); return b.slice(0, 4) + ' ' + b.slice(4); }
+  function renderHex() { hv.textContent = hex2(val); hd.textContent = 'decimal ' + val + ' \u00B7 binary ' + bin8(val); }
+  function step(d) { val = (val + d) & 0xFF; renderHex(); }
+  document.getElementById('hex-plus').onclick = function () { step(1); };
+  document.getElementById('hex-minus').onclick = function () { step(-1); };
+  document.getElementById('hex-plus16').onclick = function () { step(16); };
+  document.getElementById('hex-reset').onclick = function () { val = 0; renderHex(); };
+  renderHex();
+  var qq = document.getElementById('quiz-q'), qa = document.getElementById('quiz-a'),
+      qm = document.getElementById('quiz-msg'), qs = document.getElementById('quiz-score');
+  function newQuiz() {
+    var n = Math.floor(Math.random() * 256), kind = Math.floor(Math.random() * 3);
+    if (kind === 0) { quiz = { a: String(n), t: 'What is ' + n + ' (decimal) in hex? Answer like 0x1F.' }; }
+    else if (kind === 1) { quiz = { a: hex2(n).slice(2), t: 'What is ' + hex2(n) + ' in decimal?' }; quiz.dec = true; }
+    else { quiz = { a: hex2(n).slice(2), t: 'What is binary ' + bin8(n) + ' in hex? Answer like 1F.' }; }
+    qq.textContent = quiz.t; qm.textContent = ''; qa.value = '';
+  }
+  document.getElementById('quiz-new').onclick = newQuiz;
+  document.getElementById('quiz-check').onclick = function () {
+    if (!quiz) { newQuiz(); return; }
+    var got = qa.value.trim().toUpperCase().replace(/^0X/, '');
+    var want = quiz.a.toUpperCase();
+    asked++;
+    if (quiz.dec) { got = String(parseInt(qa.value, 10)); want = String(parseInt(quiz.a, 16)); }
+    if (got === want) { score++; qm.innerHTML = '<span class="ok">Right.</span> That is the whole skill - it is just counting.'; }
+    else { qm.innerHTML = '<span class="bad">Not yet.</span> The answer was ' + (quiz.dec ? want : '0x' + want) + '. Count it out in groups: high digit times 16, plus the low digit.'; }
+    qs.textContent = 'Score: ' + score + ' / ' + asked;
+    quiz = null;
+  };
+
+  // ---- Live scan simulator ----
+  var eng = { on: false, rpm: 0, spd: 0, clt: 18, thr: 0, mode: 'idle', t: 0 };
+  var el = function (id) { return document.getElementById(id); };
+  function setMode(m) { eng.mode = m; }
+  el('sim-start').onclick = function () { eng.on = true; eng.mode = 'idle'; };
+  el('sim-stop').onclick = function () { eng.on = false; eng.mode = 'idle'; };
+  el('sim-rev').onclick = function () { if (eng.on) setMode('rev'); };
+  el('sim-drive').onclick = function () { if (eng.on) setMode('drive'); };
+  function tick() {
+    eng.t += 0.2;
+    var target = 0, thr = 0, spd = 0;
+    if (eng.on) {
+      if (eng.mode === 'idle') { target = 750; thr = 12; }
+      else if (eng.mode === 'rev') { target = 2900 + Math.sin(eng.t * 2.1) * 250; thr = 55; }
+      else { target = 2100 + Math.sin(eng.t * 0.7) * 500; thr = 34; spd = 62 + Math.sin(eng.t * 0.7) * 14; }
+      if (eng.clt < 88) eng.clt += 0.06;
+    }
+    eng.rpm += (target - eng.rpm) * 0.12 + (eng.on ? (Math.random() - 0.5) * 24 : 0);
+    if (!eng.on) eng.rpm = Math.max(0, eng.rpm * 0.8);
+    eng.spd += (spd - eng.spd) * 0.08;
+    eng.thr += (thr - eng.thr) * 0.15;
+    var maf = eng.on ? (eng.rpm * (0.004 + eng.thr / 9000)) : 0;
+    el('g-rpm').textContent = Math.round(eng.rpm);
+    el('g-spd').textContent = Math.round(eng.spd);
+    el('g-clt').textContent = eng.clt.toFixed(0);
+    el('g-thr').textContent = eng.thr.toFixed(0);
+    el('g-maf').textContent = maf.toFixed(1);
+    el('g-adv').textContent = eng.on ? (9 + Math.sin(eng.t * 1.3) * 2.5).toFixed(1) : '0.0';
+    el('g-stft').textContent = eng.on ? (Math.sin(eng.t * 0.9) * 2.4).toFixed(1) : '0.0';
+    el('g-ltft').textContent = eng.on ? '1.6' : '0.0';
+    var raw = Math.max(0, Math.round(eng.rpm * 4)), hi = (raw >> 8) & 0xFF, lo = raw & 0xFF;
+    function h(n) { return n.toString(16).toUpperCase().padStart(2, '0'); }
+    el('sim-frame').textContent = eng.on
+      ? '7DF: 02 01 0C 00 00 00 00 00 \u2192 7E8: 04 41 0C ' + h(hi) + ' ' + h(lo) + '  (' + h(hi) + ' ' + h(lo) + ' = ' + raw + ', /4 = ' + Math.round(eng.rpm) + ' RPM)'
+      : '7DF: 02 01 0C 00 00 00 00 00 \u2192 7E8: -- -- -- --  (key off, nobody answers)';
+  }
+  setInterval(tick, 200); tick();
+
+  // ---- DTC lookup ----
+  var din = document.getElementById('dtc-in'), dout = document.getElementById('dtc-out');
+  function lookup() {
+    var code = din.value.trim().toUpperCase();
+    if (!code) { dout.textContent = 'Type a code first.'; return; }
+    var hit = window.DTC_LIB && window.DTC_LIB[code];
+    if (hit) { dout.innerHTML = '<strong>' + code + '</strong> - ' + hit + '.<br><span class="fine">From the ACS library, the same definition the dashboard shows on a real scan.</span>'; }
+    else { dout.innerHTML = '<strong>' + code + '</strong> is not in the library yet.<span class="fine"> That is a real answer too - the library grows from real cars, and a code it has not met gets researched and filed, never guessed.</span>'; }
+  }
+  document.getElementById('dtc-go').onclick = lookup;
+  din.addEventListener('keydown', function (e) { if (e.key === 'Enter') lookup(); });
+})();
+</script>
+</body>
+</html>
