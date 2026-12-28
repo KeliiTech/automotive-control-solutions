@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACS Starter Path - Before the Course</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #0d1117; color: #e6edf3; line-height: 1.6; }
+  header, main { max-width: 880px; margin: 0 auto; padding: 0 16px; }
+  header { padding-top: 20px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 19px; margin: 0 0 6px; }
+  .sub, .fine { color: #9aa7b4; }
+  .fine { font-size: 13px; }
+  a { color: #58a6ff; }
+  .btn { display: inline-block; background: #1f6feb; color: #fff; border-radius: 8px; padding: 9px 15px; font-size: 15px; text-decoration: none; }
+  section { background: #161b22; border: 1px solid #2b3442; border-radius: 12px; padding: 16px; margin: 14px 0; }
+  .do { background: #0d1117; border: 1px solid #2b3442; border-radius: 8px; padding: 10px 12px; margin-top: 10px; }
+  ul { margin: 6px 0 6px 18px; padding: 0; }
+  li { margin: 3px 0; }
+  code { font-family: ui-monospace, Menlo, monospace; }
+</style>
+</head>
+<body>
+<header>
+  <p class="fine"><a href="/index.html">ACS Firmware School</a> &nbsp;/&nbsp; STARTER PATH &nbsp;&middot;&nbsp; <a href="/playground.html">Playground</a> &nbsp;&middot;&nbsp; <a href="/system-map/">Vehicle System Map</a></p>
+  <h1>The Starter Path</h1>
+  <p class="sub">The course in this school starts at firmware. This path starts where you actually are and walks up to it, one lesson at a time, in the order the system itself is built. Every lesson ends with something to do - in the playground, in the code, or on a real car. The full text version lives in the repo as the ACS Starter Manual (02_DOCS).</p>
+  <p><a class="btn" href="/playground.html">Open the Playground</a> &nbsp; <a class="btn" style="background:#2b3442" href="http://100.82.76.121:8765" target="_blank" rel="noopener">Open the Dashboard</a></p>
+</header>
+<main>
+
+<section>
+  <h2>Lesson 0 - Counting like a computer</h2>
+  <p>Decimal is base 10, binary is base 2, hex is base 16 - and hex is the written language of ECU work because two hex digits are exactly one byte. 0xFF is 255. An address like 0x7E0 is just a number. When a tool shows a code or an address, you are looking at counting.</p>
+  <div class="do"><strong>Do:</strong> the <a href="/playground.html#hex">hex trainer</a> until counting 0x00 to 0x20 out loud is boring. After 0x09 comes 0x0A, not 0x10. That habit is the lesson.</div>
+</section>
+
+<section>
+  <h2>Lesson 1 - The car side</h2>
+  <p>A car is a room full of computers (modules) talking on two wires (the CAN bus). Messages are frames: an ID plus data. The OBD-II port is the front door. Codes (DTCs) are notes modules write about themselves. Live values are PIDs. UDS is the deep language for asking one module specific questions.</p>
+  <div class="do"><strong>Do:</strong> read the <a href="/system-map/">Vehicle System Map</a>, then run the <a href="/playground.html#sim">live scan simulator</a> and watch a frame get asked and answered.</div>
+</section>
+
+<section>
+  <h2>Lesson 2 - What ACS is</h2>
+  <p>Three things: a scanner, a library, and bridges. It is Python. No model runs inside it, it calls nothing, it flashes nothing. The repo folders: 09_TUNER is the tuner package, 10_DASHBOARD is the scan tool, 11_USB_BRIDGE is the adapter app, 02_DOCS is the plan, 06_REPORTS is the evidence.</p>
+  <div class="do"><strong>Do:</strong> open the repo and read one folder's README. Then read the <a href="/playground.html#tools">scan tools wall</a> so the hardware names stop being alphabet soup.</div>
+</section>
+
+<section>
+  <h2>Lesson 3 - Run it with zero AI</h2>
+  <p>Clone the repo. Python 3.11 or newer. Run the tests - they pass with no car. Run the transport demo - a full read against a simulated device. Run identify and checksum on a dump file. Five steps and you have run ACS exactly the way it runs here, no account, no model, no subscription.</p>
+  <div class="do"><strong>Do:</strong> the five steps, in order, from the 09_TUNER README. If a step fails, the error message is the lesson - read it before you change anything.</div>
+</section>
+
+<section>
+  <h2>Lesson 4 - Your own tools plug in</h2>
+  <p>Adapter into the car, bridge turns the adapter into an endpoint, software connects to the endpoint. Your ELM, your J2534, your NANO - same pattern. Unlocks and licensing stay inside the tools built for them. ACS reads, records, organizes. Every real scan you run grows the library for everybody.</p>
+  <div class="do"><strong>Do:</strong> the <a href="/playground.html#proto">test protocols</a> until you can read a request, a response, and a refusal on sight.</div>
+</section>
+
+<section>
+  <h2>Lesson 5 - The rules</h2>
+  <ul>
+    <li>Stock file first. Original saved, untouched, two places. No exceptions.</li>
+    <li>Work on copies. The original is the recovery, not the experiment.</li>
+    <li>Reading is safe, writing is earned. Bench, spare controller, first.</li>
+    <li>A cleared code is a note erased, not a car fixed.</li>
+    <li>If you do not know what a number means, do not change it.</li>
+  </ul>
+  <div class="do"><strong>Do:</strong> look up C0001, C0002, C0082, U0428, U0140 in the <a href="/playground.html#dtc">code lookup</a> and read the Mazda story under it. Five codes, one fault, found by asking the right module.</div>
+</section>
+
+<section>
+  <h2>Lesson 6 - The course, mapped</h2>
+  <p>From here the school's course takes over, in this order: CAN first, then protocols, then engine data, then definitions, then the bench. That order was Jason's call and it is written into the plan - learn how the vehicle talks first and everything after it gets easier. The firmware lessons (hex and evidence, offsets, the processor, validating the tools, reading code honestly) are the deep end of the same pool.</p>
+  <p><a class="btn" href="/index.html">Start the course</a></p>
+  <p class="fine">Stuck anywhere: the order is the answer. Go back one lesson. The step you are on only ever needs the steps before it.</p>
+</section>
+
+</main>
+</body>
+</html>
